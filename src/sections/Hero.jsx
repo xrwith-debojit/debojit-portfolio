@@ -95,7 +95,6 @@ const ConfirmModal = ({ name, url, color, onConfirm, onCancel }) => (
 
 const Hero = () => {
   const isMobile = useMediaQuery({ maxWidth: 853 });
-  const isPhone = useMediaQuery({ maxWidth: 639 });
   // Mount the 3D scene once the loader is gone (as before): the loader and the hero
   // share one astronaut model, which can only be in one scene at a time.
   const introReady = useIntroReady();
@@ -179,7 +178,7 @@ const Hero = () => {
         style={{ width: "100vw", height: "100vh" }}
       >
         <Suspense fallback={null}>
-          {introReady && <HeroScene isMobile={isMobile} isPhone={isPhone} active={sceneVisible} />}
+          {introReady && <HeroScene isMobile={isMobile} active={sceneVisible} />}
         </Suspense>
       </figure>
     </section>
