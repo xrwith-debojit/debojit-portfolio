@@ -1,13 +1,11 @@
-import { Float } from "@react-three/drei";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { easing } from "maath";
 import { AnimatePresence, motion } from "motion/react";
-import { Suspense, useState } from "react";
+import { Suspense, lazy, useState } from "react";
 import { useMediaQuery } from "react-responsive";
-import { Astronaut } from "../components/Astronaut";
 import HeroText from "../components/HeroText";
-import Loader from "../components/Loader";
 import ParallaxBackground from "../components/parallaxBackground";
+import { useIntroReady } from "../App";
+
+const HeroScene = lazy(() => import("./HeroScene"));
 
 const ConfirmModal = ({ name, url, color, onConfirm, onCancel }) => (
   <AnimatePresence>
@@ -96,6 +94,9 @@ const ConfirmModal = ({ name, url, color, onConfirm, onCancel }) => (
 
 const Hero = () => {
   const isMobile = useMediaQuery({ maxWidth: 853 });
+  // Mount the 3D scene once the loader is gone (as before): the loader and the hero
+  // share one astronaut model, which can only be in one scene at a time.
+  const introReady = useIntroReady();
   const [modal, setModal] = useState(null);
 
   const handleClick = (e, name, url, color) => {
@@ -171,31 +172,12 @@ const Hero = () => {
         className="absolute inset-0"
         style={{ width: "100vw", height: "100vh" }}
       >
-        <Canvas camera={{ position: [0, 1, 3] }}>
-          <Suspense fallback={<Loader />}>
-            <Float>
-              <Astronaut
-                scale={isMobile && 0.26}
-                position={isMobile && [0, -1.5, 0]}
-              />
-            </Float>
-            <Rig />
-          </Suspense>
-        </Canvas>
+        <Suspense fallback={null}>
+          {introReady && <HeroScene isMobile={isMobile} />}
+        </Suspense>
       </figure>
     </section>
   );
 };
-
-function Rig() {
-  return useFrame((state, delta) => {
-    easing.damp3(
-      state.camera.position,
-      [state.mouse.x / 10, 1 + state.mouse.y / 10, 3],
-      0.5,
-      delta
-    );
-  });
-}
 
 export default Hero;

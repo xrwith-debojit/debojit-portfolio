@@ -1,7 +1,11 @@
 import { motion } from "motion/react";
 import { FlipWords } from "./FlipWords";
+import { useIntroReady } from "../App";
 
 const HeroText = () => {
+  // Play the intro once the loading screen lifts (the page renders underneath it)
+  const ready = useIntroReady();
+  const show = ready ? "visible" : "hidden";
   const words = ["Immersive", "Modern", "Scalable", "Interactive"];
   const variants = {
     hidden: { opacity: 0, x: -50 },
@@ -15,7 +19,7 @@ const HeroText = () => {
           className="text-4xl font-medium"
           variants={variants}
           initial="hidden"
-          animate="visible"
+          animate={show}
           transition={{ delay: 1 }}
         >
           Hi I'm Debojit
@@ -25,7 +29,7 @@ const HeroText = () => {
             className="text-5xl font-medium text-neutral-300"
             variants={variants}
             initial="hidden"
-            animate="visible"
+            animate={show}
             transition={{ delay: 1.2 }}
           >
             A Developer <br /> Dedicated to Crafting
@@ -33,11 +37,12 @@ const HeroText = () => {
           <motion.div
             variants={variants}
             initial="hidden"
-            animate="visible"
+            animate={show}
             transition={{ delay: 1.5 }}
           >
             <FlipWords
               words={words}
+              running={ready}
               className="font-black text-white text-8xl"
             />
           </motion.div>
@@ -45,7 +50,7 @@ const HeroText = () => {
             className="text-4xl font-medium text-neutral-300"
             variants={variants}
             initial="hidden"
-            animate="visible"
+            animate={show}
             transition={{ delay: 1.8 }}
           >
             XR Solutions
@@ -54,21 +59,21 @@ const HeroText = () => {
       </div>
       {/* Mobile View */}
       <div className="flex- flex-col space-y-6 md:hidden">
-        <motion.p
+        <motion.h1
           className="text-4xl font-medium"
           variants={variants}
           initial="hidden"
-          animate="visible"
+          animate={show}
           transition={{ delay: 1 }}
         >
           Hi,I'm Debojit
-        </motion.p>
+        </motion.h1>
         <div>
           <motion.p
             className="text-5xl font-black text-neutral-300"
             variants={variants}
             initial="hidden"
-            animate="visible"
+            animate={show}
             transition={{ delay: 1.2 }}
           >
             Building
@@ -76,11 +81,12 @@ const HeroText = () => {
           <motion.div
             variants={variants}
             initial="hidden"
-            animate="visible"
+            animate={show}
             transition={{ delay: 1.5 }}
           >
             <FlipWords
               words={words}
+              running={ready}
               className="font-bold text-white text-[clamp(2.5rem,13vw,4.5rem)]"
               // Phones: no 2x scale / sideways slide on exit. That animation made
               // the page wider than the screen, so phones kept re-zooming.
@@ -91,7 +97,7 @@ const HeroText = () => {
             className="text-4xl font-black text-neutral300"
             variants={variants}
             initial="hidden"
-            animate="visible"
+            animate={show}
             transition={{ delay: 1.8 }}
           >
             Web Applications

@@ -1,8 +1,11 @@
-import { Float } from "@react-three/drei";
-import { Canvas } from "@react-three/fiber";
 import { AnimatePresence, motion } from "motion/react";
-import { Suspense, useEffect, useRef, useState } from "react";
-import { Astronaut } from "./Astronaut";
+import { Suspense, lazy, useEffect, useRef, useState } from "react";
+
+// The 3D astronaut lives in its own chunk (keeps three.js out of the first download).
+// Start fetching it right away so it shows up as early as before.
+const loadAstronaut = () => import("./LoadingAstronaut");
+loadAstronaut();
+const LoadingAstronaut = lazy(loadAstronaut);
 
 const TAGLINES = [
   "Initializing XR Environment...",
@@ -13,6 +16,17 @@ const TAGLINES = [
 
 const LINE1 = "Almost there,";
 const LINE2 = "Good things take time";
+
+// Group letters by word so a line can only wrap between words (never "tim / e").
+// Spaces keep their place in the index so the typing delays stay the same.
+const lettersByWord = (text) => {
+  let i = 0;
+  const words = text.split(" ");
+  return words.map((w, wi) => ({
+    key: wi,
+    letters: [...(wi < words.length - 1 ? w + " " : w)].map((ch) => ({ ch, i: i++ })),
+  }));
+};
 
 const stars = Array.from({ length: 35 }, (_, i) => ({
   id: i,
@@ -30,8 +44,12 @@ export default function LoadingScreen({ onComplete }) {
   const progressRef = useRef(0);
 
   useEffect(() => {
+    const start = performance.now();
     const interval = setInterval(() => {
-      progressRef.current = Math.min(100, progressRef.current + Math.random() * 7 + 2.5);
+      // Same look as before (random steps every 300ms), but never behind the clock,
+      // so a busy device can't stretch the loader past ~5 seconds.
+      const byClock = ((performance.now() - start) / 5000) * 100;
+      progressRef.current = Math.min(100, Math.max(progressRef.current + Math.random() * 7 + 2.5, byClock));
       setProgress(Math.floor(progressRef.current));
       if (progressRef.current >= 100) {
         clearInterval(interval);
@@ -117,16 +135,9 @@ export default function LoadingScreen({ onComplete }) {
               transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
             />
             <div style={{ width: 260, height: 260 }}>
-              <Canvas camera={{ position: [0, 1, 3] }}>
-                <ambientLight intensity={1.2} />
-                <pointLight position={[5, 5, 5]} color="#ffffff" intensity={1} />
-                <pointLight position={[-3, 2, 2]} color="#7a57db" intensity={1.5} />
-                <Suspense fallback={null}>
-                  <Float speed={2} rotationIntensity={0.4} floatIntensity={0.8}>
-                    <Astronaut scale={0.28} position={[0.3, -1.2, 0]} />
-                  </Float>
-                </Suspense>
-              </Canvas>
+              <Suspense fallback={null}>
+                <LoadingAstronaut />
+              </Suspense>
             </div>
           </div>
 
@@ -134,7 +145,9 @@ export default function LoadingScreen({ onComplete }) {
           <div className="mt-4 flex flex-col items-center gap-1 px-6 text-center">
             {/* Line 1 — white, typewriter */}
             <div className="flex flex-wrap justify-center">
-              {LINE1.split("").map((letter, i) => (
+              {lettersByWord(LINE1).map((w) => (
+                <span key={w.key} className="inline-flex whitespace-nowrap">
+                {w.letters.map(({ ch: letter, i }) => (
                 <motion.span
                   key={i}
                   className="font-black text-white"
@@ -151,11 +164,15 @@ export default function LoadingScreen({ onComplete }) {
                   {letter}
                 </motion.span>
               ))}
+                </span>
+              ))}
             </div>
 
             {/* Line 2 — gradient, typewriter */}
             <div className="flex flex-wrap justify-center items-end">
-              {LINE2.split("").map((letter, i) => (
+              {lettersByWord(LINE2).map((w) => (
+                <span key={w.key} className="inline-flex whitespace-nowrap">
+                {w.letters.map(({ ch: letter, i }) => (
                 <motion.span
                   key={i}
                   className="font-black"
@@ -177,6 +194,8 @@ export default function LoadingScreen({ onComplete }) {
                 >
                   {letter}
                 </motion.span>
+              ))}
+                </span>
               ))}
               {/* Animated dots after line 2 */}
               <div className="flex items-end gap-2 ml-2 pb-[0.45rem]">

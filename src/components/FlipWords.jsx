@@ -11,7 +11,8 @@ const DEFAULT_EXIT = {
   position: "absolute",
 };
 
-export const FlipWords = ({ words, duration = 3000, className, exit = DEFAULT_EXIT }) => {
+// `running`: the words only start cycling once this is true (e.g. after the loader).
+export const FlipWords = ({ words, duration = 3000, className, exit = DEFAULT_EXIT, running = true }) => {
   const [currentWord, setCurrentWord] = useState(words[0]);
   const [isAnimating, setIsAnimating] = useState(false);
 
@@ -22,11 +23,12 @@ export const FlipWords = ({ words, duration = 3000, className, exit = DEFAULT_EX
   }, [currentWord, words]);
 
   useEffect(() => {
-    if (!isAnimating)
-      setTimeout(() => {
-        startAnimation();
-      }, duration);
-  }, [isAnimating, duration, startAnimation]);
+    if (!running || isAnimating) return;
+    const id = setTimeout(() => {
+      startAnimation();
+    }, duration);
+    return () => clearTimeout(id);
+  }, [running, isAnimating, duration, startAnimation]);
 
   return (
     <AnimatePresence

@@ -36,5 +36,10 @@ export function Frameworks() {
 }
 
 const Icon = ({ src }) => (
-  <img src={src} className="duration-200 rounded-sm hover:scale-110" />
+  <img
+    src={src}
+    alt={`${src.split("/").pop().replace(".svg", "")} logo`}
+    loading="lazy"
+    className="duration-200 rounded-sm hover:scale-110"
+  />
 );

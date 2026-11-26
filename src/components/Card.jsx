@@ -15,6 +15,7 @@ const Card = ({ style, text, image, containerRef }) => {
     <motion.img
       className={`absolute w-15 ${canDrag ? "cursor-grab" : ""}`}
       src={image}
+      alt={`${image.split("/").pop().replace(/[-.].*$/, "")} logo`}
       style={style}
       whileHover={{ scale: 1.05 }}
       {...dragProps}
