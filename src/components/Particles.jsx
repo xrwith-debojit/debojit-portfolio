@@ -1,26 +1,7 @@
 import { twMerge } from "tailwind-merge";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
+import { isTouchDevice, observeOnScreen } from "../utils/useOnScreen";
 
-function MousePosition() {
-  const [mousePosition, setMousePosition] = useState({
-    x: 0,
-    y: 0,
-  });
-
-  useEffect(() => {
-    const handleMouseMove = (event) => {
-      setMousePosition({ x: event.clientX, y: event.clientY });
-    };
-
-    window.addEventListener("mousemove", handleMouseMove);
-
-    return () => {
-      window.removeEventListener("mousemove", handleMouseMove);
-    };
-  }, []);
-
-  return mousePosition;
-}
 
 function hexToRgb(hex) {
   hex = hex.replace("#", "");
@@ -41,7 +22,7 @@ function hexToRgb(hex) {
 
 export const Particles = ({
   className = "",
-  quantity = 100,
+  quantity: quantityProp = 100,
   staticity = 50,
   ease = 50,
   size = 0.4,
@@ -55,7 +36,12 @@ export const Particles = ({
   const canvasContainerRef = useRef(null);
   const context = useRef(null);
   const circles = useRef([]);
-  const mousePosition = MousePosition();
+  const mousePosition = useRef({ x: 0, y: 0 });
+  // Phones: fewer particles (same look, far less work per frame)
+  const quantity = useRef(
+    isTouchDevice() ? Math.round(quantityProp * 0.5) : quantityProp
+  ).current;
+  const visible = useRef(true);
   const mouse = useRef({ x: 0, y: 0 });
   const canvasSize = useRef({ w: 0, h: 0 });
   const dpr = typeof window !== "undefined" ? window.devicePixelRatio : 1;
@@ -69,11 +55,34 @@ export const Particles = ({
     initCanvas();
     animate();
 
+    // Only animate while the section is on (or near) the screen
+    const stopObserving = observeOnScreen(canvasContainerRef.current, (isVisible) => {
+      visible.current = isVisible;
+      if (isVisible && rafID.current == null) animate();
+    });
+
+    const handleMouseMove = (event) => {
+      mousePosition.current.x = event.clientX;
+      mousePosition.current.y = event.clientY;
+      onMouseMove();
+    };
+    window.addEventListener("mousemove", handleMouseMove);
+
     const handleResize = () => {
       if (resizeTimeout.current) {
         clearTimeout(resizeTimeout.current);
       }
       resizeTimeout.current = setTimeout(() => {
+        // Phones fire "resize" when the address bar shows/hides; only rebuild
+        // when the section really changed size, so particles don't flash.
+        const el = canvasContainerRef.current;
+        if (
+          el &&
+          el.offsetWidth === canvasSize.current.w &&
+          el.offsetHeight === canvasSize.current.h
+        ) {
+          return;
+        }
         initCanvas();
       }, 200);
     };
@@ -81,8 +90,11 @@ export const Particles = ({
     window.addEventListener("resize", handleResize);
 
     return () => {
+      stopObserving();
+      window.removeEventListener("mousemove", handleMouseMove);
       if (rafID.current != null) {
         window.cancelAnimationFrame(rafID.current);
+        rafID.current = null;
       }
       if (resizeTimeout.current) {
         clearTimeout(resizeTimeout.current);
@@ -90,10 +102,6 @@ export const Particles = ({
       window.removeEventListener("resize", handleResize);
     };
   }, [color]);
-
-  useEffect(() => {
-    onMouseMove();
-  }, [mousePosition.x, mousePosition.y]);
 
   useEffect(() => {
     initCanvas();
@@ -108,8 +116,8 @@ export const Particles = ({
     if (canvasRef.current) {
       const rect = canvasRef.current.getBoundingClientRect();
       const { w, h } = canvasSize.current;
-      const x = mousePosition.x - rect.left - w / 2;
-      const y = mousePosition.y - rect.top - h / 2;
+      const x = mousePosition.current.x - rect.left - w / 2;
+      const y = mousePosition.current.y - rect.top - h / 2;
       const inside = x < w / 2 && x > -w / 2 && y < h / 2 && y > -h / 2;
       if (inside) {
         mouse.current.x = x;
@@ -208,6 +216,10 @@ export const Particles = ({
   };
 
   const animate = () => {
+    if (!visible.current) {
+      rafID.current = null;
+      return;
+    }
     clearContext();
     circles.current.forEach((circle, i) => {
       // Handle the alpha value

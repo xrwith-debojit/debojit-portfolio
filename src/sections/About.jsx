@@ -38,7 +38,7 @@ const About = () => {
             ref={grid2Container}
             className="flex items-center justify-center w-full h-full"
           >
-            <p className="flex items-end text-5xl text-gray-500">
+            <p className="flex items-end text-4xl sm:text-5xl text-gray-500">
               CODE IS CRAFT
             </p>
             <Card
@@ -111,7 +111,8 @@ const About = () => {
         </div>
         {/* Grid 5 */}
         <div className="grid-default-color grid-5">
-          <div className="z-10 w-[65%]">
+          {/* Phones: text full width, icons in their own space below it */}
+          <div className="relative z-10 w-full md:w-[65%]">
             <p className="mb-2.5 text-xl font-semibold md:text-2xl">Tech Stack</p>
             <p className="mb-3.5 text-sm leading-relaxed text-neutral-400 md:text-base">
               I develop immersive XR, AR, and VR applications using modern spatial computing tools and full-stack technologies:
@@ -135,7 +136,7 @@ const About = () => {
               </div>
             </div>
           </div>
-          <div className="absolute inset-y-0 md:inset-y-9 w-full h-full start-[50%] md:scale-125">
+          <div className="relative flex items-center h-[22rem] mt-2 -mb-4 md:block md:mt-0 md:mb-0 scale-90 md:absolute md:inset-y-9 md:w-full md:h-full md:start-[50%] md:scale-125">
             <Frameworks />
           </div>
         </div>

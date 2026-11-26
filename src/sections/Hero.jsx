@@ -1,9 +1,10 @@
 import { AnimatePresence, motion } from "motion/react";
-import { Suspense, lazy, useState } from "react";
+import { Suspense, lazy, useRef, useState } from "react";
 import { useMediaQuery } from "react-responsive";
 import HeroText from "../components/HeroText";
 import ParallaxBackground from "../components/parallaxBackground";
 import { useIntroReady } from "../App";
+import { useOnScreen } from "../utils/useOnScreen";
 
 const HeroScene = lazy(() => import("./HeroScene"));
 
@@ -94,10 +95,13 @@ const ConfirmModal = ({ name, url, color, onConfirm, onCancel }) => (
 
 const Hero = () => {
   const isMobile = useMediaQuery({ maxWidth: 853 });
+  const isPhone = useMediaQuery({ maxWidth: 639 });
   // Mount the 3D scene once the loader is gone (as before): the loader and the hero
   // share one astronaut model, which can only be in one scene at a time.
   const introReady = useIntroReady();
   const [modal, setModal] = useState(null);
+  const sceneRef = useRef(null);
+  const sceneVisible = useOnScreen(sceneRef, "0px");
 
   const handleClick = (e, name, url, color) => {
     e.preventDefault();
@@ -124,6 +128,7 @@ const Hero = () => {
           onCancel={() => setModal(null)}
         />
       )}
+      {/* Phones show only the current job (older ones covered the astronaut) */}
       <div className="absolute bottom-16 right-6 z-10 flex flex-col items-end gap-3">
         <motion.a
           href="https://wavelaps.com/"
@@ -142,7 +147,7 @@ const Hero = () => {
         <motion.a
           href="https://www.volgainfosys.com/"
           onClick={(e) => handleClick(e, "Volga Infosys", "https://www.volgainfosys.com/", "#7a57db")}
-          className="flex flex-col items-end gap-1.5 px-4 py-3 rounded-2xl border border-neutral-600/20 bg-midnight/80 backdrop-blur-sm hover:border-neutral-500/40 transition-all duration-300 group cursor-pointer"
+          className="hidden sm:flex flex-col items-end gap-1.5 px-4 py-3 rounded-2xl border border-neutral-600/20 bg-midnight/80 backdrop-blur-sm hover:border-neutral-500/40 transition-all duration-300 group cursor-pointer"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.0, duration: 0.5 }}
@@ -156,7 +161,7 @@ const Hero = () => {
         <motion.a
           href="https://gitcservices.com/"
           onClick={(e) => handleClick(e, "GITCS", "https://gitcservices.com/", "#7a57db")}
-          className="flex flex-col items-end gap-1.5 px-4 py-3 rounded-2xl border border-neutral-600/20 bg-midnight/80 backdrop-blur-sm hover:border-neutral-500/40 transition-all duration-300 group cursor-pointer"
+          className="hidden sm:flex flex-col items-end gap-1.5 px-4 py-3 rounded-2xl border border-neutral-600/20 bg-midnight/80 backdrop-blur-sm hover:border-neutral-500/40 transition-all duration-300 group cursor-pointer"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.3, duration: 0.5 }}
@@ -169,11 +174,12 @@ const Hero = () => {
         </motion.a>
       </div>
       <figure
+        ref={sceneRef}
         className="absolute inset-0"
         style={{ width: "100vw", height: "100vh" }}
       >
         <Suspense fallback={null}>
-          {introReady && <HeroScene isMobile={isMobile} />}
+          {introReady && <HeroScene isMobile={isMobile} isPhone={isPhone} active={sceneVisible} />}
         </Suspense>
       </figure>
     </section>

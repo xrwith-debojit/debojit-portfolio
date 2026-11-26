@@ -5,6 +5,7 @@ import { useMotionValue, useSpring } from "motion/react";
 import { useEffect, useRef } from "react";
 
 import { twMerge } from "tailwind-merge";
+import { observeOnScreen } from "../utils/useOnScreen";
 
 const MOVEMENT_DAMPING = 1400;
 
@@ -88,7 +89,12 @@ export function Globe({ className, config = GLOBE_CONFIG }) {
     });
 
     setTimeout(() => (canvasRef.current.style.opacity = "1"), 0);
+    // Stop drawing the globe while it's scrolled out of view
+    const stopObserving = observeOnScreen(canvasRef.current, (visible) =>
+      globe.toggle(visible)
+    );
     return () => {
+      stopObserving();
       globe.destroy();
       window.removeEventListener("resize", onResize);
     };

@@ -7,7 +7,7 @@ import { mySocials } from "../constants";
 import { useHiddenProjects } from "../App";
 
 const inputClass =
-  "contact-input w-full rounded-xl px-4 py-3 text-sm text-neutral-200 placeholder-neutral-600 outline-none transition-all duration-200";
+  "contact-input w-full rounded-xl px-4 py-3 text-base sm:text-sm text-neutral-200 placeholder-neutral-600 outline-none transition-all duration-200";
 
 const EMAIL_DOMAINS = [
   { domain: "gmail.com",   color: "#EA4335", bg: "rgba(234,67,53,0.12)",   border: "rgba(234,67,53,0.3)"   },

@@ -13,7 +13,7 @@ const Card = ({ style, text, image, containerRef }) => {
 
   return image && !text ? (
     <motion.img
-      className={`absolute w-15 ${canDrag ? "cursor-grab" : ""}`}
+      className={`absolute w-11 md:w-15 ${canDrag ? "cursor-grab" : ""}`}
       src={image}
       alt={`${image.split("/").pop().replace(/[-.].*$/, "")} logo`}
       style={style}
@@ -22,7 +22,7 @@ const Card = ({ style, text, image, containerRef }) => {
     />
   ) : (
     <motion.div
-      className={`absolute px-1 py-4 text-xl text-center rounded-full ring ring-gray-700 font-extralight bg-storm w-[12rem] ${canDrag ? "cursor-grab" : ""}`}
+      className={`absolute px-1 py-2.5 text-base md:py-4 md:text-xl text-center rounded-full ring ring-gray-700 font-extralight bg-storm w-[9rem] md:w-[12rem] ${canDrag ? "cursor-grab" : ""}`}
       style={style}
       whileHover={{ scale: 1.05 }}
       {...dragProps}
