@@ -237,6 +237,14 @@ const BRAND_TRANSITION = {
   layout: DOCK_SPRING,
   default: { duration: 0.32, ease: [0.4, 0, 0.2, 1] },
 };
+// Items that appear when the dock expands are laid out at their final spot right away,
+// while the dock's glass is still springing open — so on their own they would float
+// outside the glass. Fade each one in as the glass reaches it: further-out items later.
+const itemReveal = (order) => ({
+  layout: DOCK_SPRING,
+  opacity: { duration: 0.14, delay: 0.06 + order * 0.03, ease: "easeOut" },
+});
+
 // Into the dock: hold the pill's glass while it is still outside the dock, then let it
 // drop away (ease-in) right as the pill lands (~250ms, when the spring settles).
 const BRAND_INTO_DOCK = {
@@ -250,6 +258,9 @@ const Navbar = () => {
   const [hovered, setHovered] = useState(false);
   const [touchOpen, setTouchOpen] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
+  // Skip the item fade-in on the very first paint; only fade items the dock reveals later.
+  const hasMounted = useRef(false);
+  useEffect(() => { hasMounted.current = true; }, []);
   // The standalone name pill only fits beside the expanded dock from 1200px up.
   const [wideScreen, setWideScreen] = useState(
     () => typeof window !== "undefined" && window.matchMedia("(min-width: 1200px)").matches
@@ -385,8 +396,15 @@ const Navbar = () => {
           {visibleLinks.map(({ label, href }) => {
             const id = href.slice(1);
             const isActive = active === id;
+            const order = NAV_LINKS.findIndex((l) => l.href === href);
             return (
-              <motion.div key={href} layout transition={DOCK_SPRING}>
+              <motion.div
+                key={href}
+                layout
+                initial={hasMounted.current ? { opacity: 0 } : false}
+                animate={{ opacity: 1 }}
+                transition={itemReveal(order)}
+              >
                 <a
                   href={href}
                   onClick={(e) => handleClick(e, href)}
@@ -407,7 +425,16 @@ const Navbar = () => {
             );
           })}
 
-          {expanded && <ResumeDropdown onOpenChange={setResumeOpen} />}
+          {expanded && (
+            <motion.div
+              layout
+              initial={hasMounted.current ? { opacity: 0 } : false}
+              animate={{ opacity: 1 }}
+              transition={itemReveal(NAV_LINKS.length)}
+            >
+              <ResumeDropdown onOpenChange={setResumeOpen} />
+            </motion.div>
+          )}
         </motion.nav>
       </div>
     </header>
