@@ -283,3 +283,177 @@ body {
   caret-color: #7a57db;
   transition: background-color 9999s ease;
 }
+
+/* ── Floating "liquid glass" dock navbar ─────────────────────────────── */
+.liquid {
+  position: relative;
+  isolation: isolate;
+}
+.liquid::before,
+.liquid::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.liquid::before {
+  z-index: -2;
+  backdrop-filter: blur(14px) saturate(200%) brightness(1.1);
+  -webkit-backdrop-filter: blur(14px) saturate(200%) brightness(1.1);
+}
+.liquid::after {
+  z-index: -1;
+  background: linear-gradient(180deg, #ffffff24, #fff0 50%), rgba(18, 18, 22, 0.42);
+  box-shadow:
+    rgba(255, 255, 255, 0.4) 0 1px inset,
+    rgba(255, 255, 255, 0.07) 0 -1px inset,
+    rgba(255, 255, 255, 0.12) 1px 0 inset,
+    rgba(255, 255, 255, 0.12) -1px 0 inset,
+    rgba(0, 0, 0, 0.7) 0 18px 50px -14px,
+    rgba(0, 0, 0, 0.4) 0 2px 8px -2px;
+}
+
+.dock-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: max(14px, env(safe-area-inset-top));
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+}
+.dock-wrap > * {
+  pointer-events: auto;
+}
+.dock {
+  border-radius: 999px;
+  padding: 6px;
+  display: flex;
+  gap: 2px;
+}
+.dock-item {
+  position: relative;
+  height: 54px;
+  min-width: 76px;
+  padding: 0 16px;
+  border-radius: 999px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.dock-item:hover {
+  color: #fff;
+}
+.dock-item.is-active {
+  color: #a78bfa;
+}
+.dock-item svg,
+.dock-item span {
+  position: relative;
+  z-index: 1;
+}
+.dock-lens {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.13);
+  box-shadow:
+    rgba(255, 255, 255, 0.35) 0 0.5px inset,
+    rgba(0, 0, 0, 0.2) 0 -0.5px inset,
+    rgba(255, 255, 255, 0.12) 0 0 0 0.5px inset;
+}
+.dock-chevron {
+  display: none;
+}
+@media (min-width: 900px) {
+  .dock-item {
+    flex-direction: row;
+    gap: 8px;
+    font-size: 14px;
+    min-width: 0;
+    padding: 0 20px;
+    height: 48px;
+  }
+  .dock-chevron {
+    display: block;
+  }
+}
+@media (max-width: 520px) {
+  .dock-item {
+    min-width: 0;
+    padding: 0 9px;
+    font-size: 10px;
+  }
+}
+
+/* Resume dropdown — liquid-glass panel matching the dock */
+.dock-menu {
+  position: absolute;
+  border-radius: 22px;
+  padding: 6px;
+}
+.dock-menu-badge {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  color: #a78bfa;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow:
+    rgba(255, 255, 255, 0.35) 0 0.5px inset,
+    rgba(255, 255, 255, 0.12) 0 0 0 0.5px inset;
+  flex-shrink: 0;
+}
+.dock-menu-sep {
+  height: 1px;
+  margin: 0 10px 4px;
+  background: rgba(255, 255, 255, 0.08);
+}
+.dock-menu-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+.dock-menu-item:hover {
+  color: #fff;
+}
+.dock-menu-item > * {
+  position: relative;
+  z-index: 1;
+}
+.dock-menu-item > .dock-lens {
+  position: absolute;
+  z-index: 0;
+}
+/* Glass strength is driven by --glass (0 → 1) so it can fade without opacity */
+.dock-menu::before {
+  backdrop-filter: blur(calc(var(--glass, 1) * 14px)) saturate(calc(100% + var(--glass, 1) * 100%))
+    brightness(calc(1 + var(--glass, 1) * 0.1));
+  -webkit-backdrop-filter: blur(calc(var(--glass, 1) * 14px)) saturate(calc(100% + var(--glass, 1) * 100%))
+    brightness(calc(1 + var(--glass, 1) * 0.1));
+}
+.dock-menu::after {
+  opacity: var(--glass, 1);
+}
