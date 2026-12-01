@@ -188,7 +188,14 @@ const Hero = () => {
       <figure
         ref={sceneRef}
         className="absolute inset-0"
-        style={{ width: "100vw", height: "100vh" }}
+        // Fade the bottom edge so parts hanging past it (the wrench) dissolve into the
+        // dark background instead of being sliced off flat.
+        style={{
+          width: "100vw",
+          height: "100vh",
+          maskImage: "linear-gradient(to bottom, #000 76%, transparent 97%)",
+          WebkitMaskImage: "linear-gradient(to bottom, #000 76%, transparent 97%)",
+        }}
       >
         <Suspense fallback={null}>
           {introReady && <HeroScene isMobile={isMobile} active={sceneVisible} />}

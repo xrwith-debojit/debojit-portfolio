@@ -469,6 +469,44 @@ body {
   opacity: var(--glass, 1);
 }
 
+/* Phones: the popup's "View Project" button in the dock's liquid glass, tinted purple.
+   The filter goes through a variable so the CSS minifier keeps the unprefixed property. */
+@media (max-width: 767px) {
+  .glass-cta {
+    --glass-filter: blur(10px) saturate(190%) brightness(1.1);
+    position: relative;
+    isolation: isolate;
+    border-color: transparent;
+  }
+  .glass-cta::before,
+  .glass-cta::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  .glass-cta::before {
+    z-index: -2;
+    -webkit-backdrop-filter: var(--glass-filter);
+  }
+  @supports (backdrop-filter: blur(1px)) {
+    .glass-cta::before {
+      backdrop-filter: var(--glass-filter);
+    }
+  }
+  .glass-cta::after {
+    z-index: -1;
+    background: linear-gradient(180deg, #ffffff30, #fff0 55%), rgba(92, 51, 204, 0.5);
+    box-shadow:
+      rgba(255, 255, 255, 0.45) 0 1px inset,
+      rgba(255, 255, 255, 0.08) 0 -1px inset,
+      rgba(255, 255, 255, 0.16) 1px 0 inset,
+      rgba(255, 255, 255, 0.16) -1px 0 inset,
+      rgba(92, 51, 204, 0.75) 0 12px 30px -14px;
+  }
+}
+
 /* Name pill — same glass as the dock, fades via --glass while it merges into the dock */
 .brand-pill {
   --glass-filter: blur(calc(var(--glass, 1) * 14px)) saturate(calc(100% + var(--glass, 1) * 100%))
