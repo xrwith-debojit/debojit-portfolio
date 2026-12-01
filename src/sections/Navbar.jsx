@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import { useHiddenProjects } from "../App";
 
 const DROPDOWN_ITEMS = [
   {
@@ -25,11 +26,26 @@ const DROPDOWN_ITEMS = [
       </svg>
     ),
   },
+  {
+    // Only shown after the visitor types "unlock" in the contact form.
+    label: "View projects",
+    href: "/Projects_History.pdf",
+    target: "_blank",
+    download: null,
+    unlockOnly: true,
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" className="w-[18px] h-[18px] shrink-0" stroke="currentColor" strokeWidth={1.5}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z" />
+      </svg>
+    ),
+  },
 ];
 
 function ResumeDropdown({ onOpenChange }) {
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
+  const { showHidden } = useHiddenProjects();
+  const items = DROPDOWN_ITEMS.filter((item) => !item.unlockOnly || showHidden);
 
   useEffect(() => {
     const handler = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpen(false); };
@@ -98,7 +114,7 @@ function ResumeDropdown({ onOpenChange }) {
 
             <div className="dock-menu-sep" />
 
-            {DROPDOWN_ITEMS.map(({ label, href, target, download, icon }, i) => (
+            {items.map(({ label, href, target, download, icon }, i) => (
               <motion.a
                 key={label}
                 role="menuitem"
