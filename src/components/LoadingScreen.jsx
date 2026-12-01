@@ -152,7 +152,7 @@ export default function LoadingScreen({ onComplete }) {
                   key={i}
                   className="font-black text-white"
                   style={{
-                    fontSize: "clamp(3rem, 8vw, 5.5rem)",
+                    fontSize: "clamp(2.25rem, 9.5vw, 5.5rem)",
                     lineHeight: 1.1,
                     textShadow: "0 0 40px rgba(255,255,255,0.12)",
                     whiteSpace: "pre",
@@ -177,7 +177,7 @@ export default function LoadingScreen({ onComplete }) {
                   key={i}
                   className="font-black"
                   style={{
-                    fontSize: "clamp(2rem, 5vw, 3rem)",
+                    fontSize: "clamp(1.15rem, 5.2vw, 3rem)",
                     lineHeight: 1.1,
                     background: "linear-gradient(135deg, #a78bfa 0%, #7c3aed 40%, #ec4899 100%)",
                     WebkitBackgroundClip: "text",
@@ -198,7 +198,7 @@ export default function LoadingScreen({ onComplete }) {
                 </span>
               ))}
               {/* Animated dots after line 2 */}
-              <div className="flex items-end gap-2 ml-2 pb-[0.45rem]">
+              <div className="flex items-end gap-1.5 ml-1.5 pb-[0.35rem] md:gap-2 md:ml-2 md:pb-[0.45rem]">
                 {[0, 1, 2].map((d) => (
                   <motion.span
                     key={`d2-${d}`}
@@ -251,7 +251,7 @@ export default function LoadingScreen({ onComplete }) {
               <AnimatePresence mode="wait">
                 <motion.p
                   key={taglineIndex}
-                  className="text-center text-[0.75rem] uppercase tracking-[0.3em] text-lavender/80"
+                  className="text-center whitespace-nowrap text-[0.65rem] uppercase tracking-[0.16em] text-lavender/80 md:text-[0.75rem] md:tracking-[0.3em]"
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}

@@ -1,50 +1,62 @@
 import { AnimatePresence, motion } from "motion/react";
-import { useState } from "react";
+import { useRef, useState } from "react";
+
+const EMAIL = "debojitghosh223@gmail.com";
+
+// navigator.clipboard only exists on https / localhost; fall back for other origins.
+const copyText = async (text) => {
+  if (navigator.clipboard && window.isSecureContext) {
+    await navigator.clipboard.writeText(text);
+    return true;
+  }
+  const area = document.createElement("textarea");
+  area.value = text;
+  area.setAttribute("readonly", "");
+  area.style.cssText = "position:fixed;top:0;left:0;opacity:0;";
+  document.body.appendChild(area);
+  area.select();
+  area.setSelectionRange(0, text.length);
+  const ok = document.execCommand("copy");
+  area.remove();
+  return ok;
+};
+
 const CopyEmailButton = () => {
   const [copied, setCopied] = useState(false);
-  const email = "debojitghosh223@gmail.com";
+  const timer = useRef(null);
 
-  const copyToClipboard = () => {
-    navigator.clipboard.writeText(email);
+  const copyToClipboard = async () => {
+    const ok = await copyText(EMAIL).catch(() => false);
+    if (!ok) {
+      window.location.href = `mailto:${EMAIL}`;
+      return;
+    }
     setCopied(true);
-
-    setTimeout(() => {
-      setCopied(false);
-    }, 2000);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setCopied(false), 2000);
   };
+
   return (
     <motion.button
+      type="button"
       onClick={copyToClipboard}
-      whileHover={{ y: -5 }}
-      whileTap={{ scale: 1.05 }}
-      className="relative px-1 py-4 text-sm text-center rounded-full font-extralight bg-primary w-[12rem] cursor-pointer overflow-hidden"
+      whileHover={{ y: -3 }}
+      whileTap={{ scale: 0.96 }}
+      className="relative inline-flex shrink-0 items-center justify-center min-w-[13.5rem] h-12 px-5 rounded-full text-sm font-semibold text-white bg-white/15 hover:bg-white/25 border border-white/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_24px_-10px_rgba(0,0,0,0.6)] transition-colors cursor-pointer"
+      aria-live="polite"
     >
-      <AnimatePresence mode="wait">
-        {copied ? (
-          <motion.p
-            className="flex items-center justify-center gap-2"
-            key="copied"
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.1, ease: "easeInOut" }}
-          >
-            <img src="assets/copy-done.svg" className="w-5" alt="copy Icon" />
-            Email has Copied
-          </motion.p>
-        ) : (
-          <motion.p
-            className="flex items-center justify-center gap-2"
-            key="copy"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.1 }}
-          >
-            <img src="assets/copy.svg" className="w-5" alt="copy icon" />
-            Copy Email Address
-          </motion.p>
-        )}
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={copied ? "copied" : "copy"}
+          className="flex items-center gap-2 whitespace-nowrap"
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.15, ease: "easeInOut" }}
+        >
+          <img src={copied ? "assets/copy-done.svg" : "assets/copy.svg"} className="w-5 h-5" alt="" />
+          {copied ? "Email Copied!" : "Copy Email Address"}
+        </motion.span>
       </AnimatePresence>
     </motion.button>
   );

@@ -40,7 +40,7 @@ const Projects = () => {
       {/* Header */}
       <div className="flex items-end gap-4 mb-3">
         <h2 className="text-heading">Selected Projects</h2>
-        <span className="mb-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-lavender/10 border border-lavender/20 text-lavender/70 tracking-widest">
+        <span className="mb-1 shrink-0 whitespace-nowrap px-2.5 py-0.5 rounded-full text-xs font-medium bg-lavender/10 border border-lavender/20 text-lavender/70 tracking-widest">
           {filteredProjects.length} WORKS
         </span>
       </div>

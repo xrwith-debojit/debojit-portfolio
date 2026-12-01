@@ -196,16 +196,16 @@ body {
 
 /* About Section */
 .grid-1 {
-  @apply row-span-2 md:col-span-3 h-[15rem] md:h-full relative overflow-hidden hover:-translate-y-1 duration-200;
+  @apply row-span-2 md:col-span-3 min-h-[17rem] md:min-h-0 md:h-full relative overflow-hidden hover:-translate-y-1 duration-200;
 }
 .grid-2 {
-  @apply row-span-1 md:col-span-3 h-[19rem] md:h-full relative overflow-hidden hover:-translate-y-1 duration-200;
+  @apply row-span-1 md:col-span-3 h-[14rem] md:h-full relative overflow-hidden hover:-translate-y-1 duration-200;
 }
 .grid-3 {
-  @apply row-span-1 md:col-span-3 h-[15rem] md:h-full relative overflow-hidden hover:-translate-y-1 duration-200;
+  @apply row-span-1 md:col-span-3 min-h-[11rem] md:min-h-0 md:h-full relative overflow-hidden hover:-translate-y-1 duration-200;
 }
 .grid-4 {
-  @apply row-span-1 md:col-span-2 h-[15rem] md:h-full relative overflow-hidden hover:-translate-y-1 duration-200;
+  @apply row-span-1 md:col-span-2 md:h-full relative overflow-hidden hover:-translate-y-1 duration-200;
 }
 .grid-5 {
   @apply row-span-1 md:col-span-4 h-auto md:h-full relative overflow-hidden hover:-translate-y-1 duration-200;
@@ -331,6 +331,14 @@ body {
   padding: 6px;
   display: flex;
   gap: 2px;
+  max-width: 100%;
+}
+/* Phones: keep a gap between the dock and the screen edges */
+@media (max-width: 639px) {
+  .dock-wrap {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
 }
 .dock-item {
   position: relative;
@@ -392,8 +400,15 @@ body {
 @media (max-width: 520px) {
   .dock-item {
     min-width: 0;
-    padding: 0 9px;
+    padding: 0 7px;
     font-size: 10px;
+  }
+}
+@media (max-width: 380px) {
+  .dock-item {
+    padding: 0 5px;
+    font-size: 9.5px;
+    height: 50px;
   }
 }
 

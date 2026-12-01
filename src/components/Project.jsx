@@ -56,9 +56,9 @@ const Project = ({
           style={{ boxShadow: "0 0 30px rgba(122,87,219,0.08)" }}
         />
 
-        <div className="relative flex items-center justify-between gap-6 px-5 py-6">
+        <div className="relative flex items-center justify-between gap-3 px-4 py-4 md:gap-6 md:px-5 md:py-6">
           {/* Left: index + title + tags */}
-          <div className="flex items-start gap-5 min-w-0">
+          <div className="flex items-start gap-3 min-w-0 md:gap-5">
             {/* Index */}
             <div className="shrink-0 flex flex-col items-center self-stretch pt-1">
               <div className="relative flex items-center justify-center w-7 h-7 rounded-full border border-neutral-800 group-hover:border-lavender/40 bg-white/[0.02] group-hover:bg-lavender/8 transition-all duration-300">
@@ -76,22 +76,23 @@ const Project = ({
                   {title.includes("|") ? title.split("|")[0].trim() : title}
                 </span>
                 {title.includes("|") && (
-                  <span className="text-sm font-normal text-neutral-500 ml-2">
-                    | {title.split("|")[1].trim()}
+                  <span className="block mt-0.5 text-xs leading-snug font-normal text-neutral-500 md:inline md:mt-0 md:ml-2 md:text-sm">
+                    <span className="hidden md:inline">| </span>
+                    {title.split("|")[1].trim()}
                   </span>
                 )}
               </div>
               {description && (
-                <p className="mt-1 text-sm text-neutral-600 line-clamp-1 group-hover:text-neutral-400 transition-colors duration-300">
+                <p className="hidden md:block mt-1 text-sm text-neutral-600 line-clamp-1 group-hover:text-neutral-400 transition-colors duration-300">
                   {description}
                 </p>
               )}
               {/* Tag pills */}
-              <div className="flex flex-wrap gap-1.5 mt-3">
-                {tags.map((tag) => (
+              <div className="flex flex-wrap gap-1.5 mt-2 md:mt-3">
+                {tags.map((tag, ti) => (
                   <span
                     key={tag.id}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] bg-white/[0.04] border border-white/[0.07] text-neutral-500 group-hover:border-lavender/15 group-hover:text-neutral-400 transition-all duration-300"
+                    className={`${ti > 1 ? "hidden md:inline-flex" : "inline-flex"} items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] md:px-2.5 md:text-[11px] bg-white/[0.04] border border-white/[0.07] text-neutral-500 group-hover:border-lavender/15 group-hover:text-neutral-400 transition-all duration-300`}
                   >
                     {tag.path && (
                       <img

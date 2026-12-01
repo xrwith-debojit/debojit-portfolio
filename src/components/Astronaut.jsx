@@ -7,15 +7,21 @@ Title: Tenhun Falling spaceman (FanArt)
 */
 
 import { useAnimations, useGLTF } from "@react-three/drei";
-import { useFrame } from "@react-three/fiber";
+import { useFrame, useGraph } from "@react-three/fiber";
 import { useMotionValue, useSpring } from "motion/react";
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
+import { clone as cloneSkinned } from "three/examples/jsm/utils/SkeletonUtils.js";
 
-export function Astronaut(props) {
+export function Astronaut({ startY, ...props }) {
   const group = useRef();
-  const { nodes, materials, animations } = useGLTF(
+  const { scene, materials, animations } = useGLTF(
     "/models/tenhun_falling_spaceman_fanart.glb"
   );
+  // useGLTF caches one scene, but an Object3D (and so a skeleton) can only live in one
+  // parent. The loading screen and the hero both show this model, so each gets its own
+  // copy; sharing it let one steal the bones and the astronaut rendered turned around.
+  const copy = useMemo(() => cloneSkinned(scene), [scene]);
+  const { nodes } = useGraph(copy);
   const { actions } = useAnimations(animations, group);
   useEffect(() => {
     if (animations.length > 0) {
@@ -23,7 +29,7 @@ export function Astronaut(props) {
     }
   }, [actions, animations]);
 
-  const yPosition = useMotionValue(5);
+  const yPosition = useMotionValue(startY ?? 5);
   const ySpring = useSpring(yPosition, { damping: 30 });
   useEffect(() => {
     ySpring.set(-1);

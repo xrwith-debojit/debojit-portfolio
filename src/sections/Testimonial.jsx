@@ -6,7 +6,7 @@ const secondRow = reviews.slice(reviews.length / 2);
 const ReviewCard = ({ img, name, username, body }) => {
   return (
     <figure
-      className="relative h-full w-64 cursor-pointer overflow-hidden rounded-2xl p-4 transition-all duration-300 hover:-translate-y-1"
+      className="relative h-full w-48 md:w-64 cursor-pointer overflow-hidden rounded-2xl p-3.5 md:p-4 transition-all duration-300 hover:-translate-y-1"
       style={{
         background: "linear-gradient(160deg, #161a31 0%, #06091f 100%)",
         border: "1px solid rgba(122,87,219,0.18)",
@@ -52,13 +52,13 @@ const ReviewCard = ({ img, name, username, body }) => {
 export default function Testimonial() {
   return (
     <div className="relative items-start mt-25 md:mt-35 c-space">
-      <div className="flex items-end gap-4 mb-12">
+      <div className="flex items-end gap-4 mb-6 md:mb-12">
         <h2 className="text-heading">Beyond Work</h2>
         <span className="mb-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-lavender/10 border border-lavender/20 text-lavender/70 tracking-widest">
           PASSIONS
         </span>
       </div>
-      <div className="relative flex flex-col items-center justify-center w-full mt-12 overflow-hidden">
+      <div className="relative flex flex-col items-center justify-center w-full mt-6 md:mt-12 overflow-hidden">
         <Marquee pauseOnHover className="[--duration:20s]">
           {firstRow.map((review) => (
             <ReviewCard key={review.username} {...review} />
@@ -69,8 +69,8 @@ export default function Testimonial() {
             <ReviewCard key={review.username} {...review} />
           ))}
         </Marquee>
-        <div className="absolute inset-y-0 left-0 w-1/4 pointer-events-none bg-gradient-to-r from-primary"></div>
-        <div className="absolute inset-y-0 right-0 w-1/4 pointer-events-none bg-gradient-to-l from-primary"></div>
+        <div className="absolute inset-y-0 left-0 w-8 md:w-1/4 pointer-events-none bg-gradient-to-r from-primary"></div>
+        <div className="absolute inset-y-0 right-0 w-8 md:w-1/4 pointer-events-none bg-gradient-to-l from-primary"></div>
       </div>
     </div>
   );

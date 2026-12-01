@@ -51,18 +51,21 @@ const Footer = () => (
           </motion.p>
         </div>
 
-        <motion.nav {...fadeUp(0.24)} className="flex flex-wrap gap-x-6 gap-y-2" aria-label="Footer">
-          {NAV.map(({ label, href, external }) => (
-            <a
-              key={label}
-              href={href}
-              {...(external
-                ? { target: "_blank", rel: "noopener noreferrer" }
-                : { onClick: (e) => scrollToSection(e, href) })}
-              className="py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#9a9eb1] transition-colors hover:text-white"
-            >
-              <span className={linkClass}>{label}</span>
-            </a>
+        {/* One line, dot-separated */}
+        <motion.nav {...fadeUp(0.24)} className="flex items-center whitespace-nowrap" aria-label="Footer">
+          {NAV.map(({ label, href, external }, i) => (
+            <span key={label} className="flex items-center">
+              {i > 0 && <span className="mx-2 md:mx-3 text-[#4a4f63]" aria-hidden="true">·</span>}
+              <a
+                href={href}
+                {...(external
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : { onClick: (e) => scrollToSection(e, href) })}
+                className="py-2 text-[10.5px] md:text-xs font-semibold uppercase tracking-[0.1em] md:tracking-[0.14em] text-[#9a9eb1] transition-colors hover:text-white"
+              >
+                <span className={linkClass}>{label}</span>
+              </a>
+            </span>
           ))}
         </motion.nav>
       </div>

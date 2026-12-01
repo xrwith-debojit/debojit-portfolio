@@ -12,7 +12,7 @@ const HeroText = () => {
     visible: { opacity: 1, x: 0 },
   };
   return (
-    <div className="z-10 mt-20 text-center md:mt-40 md:text-left rounded-3xl bg-clip-text">
+    <div className="z-10 w-full mt-28 text-left md:w-auto md:mt-40 rounded-3xl bg-clip-text">
       {/* Desktop View */}
       <div className="flex-col hidden md:flex c-space">
         <motion.h1
@@ -58,19 +58,19 @@ const HeroText = () => {
         </div>
       </div>
       {/* Mobile View */}
-      <div className="flex- flex-col space-y-6 md:hidden">
+      <div className="relative flex flex-col items-start space-y-1 md:hidden [text-shadow:0_2px_14px_rgba(3,4,18,0.85)]">
         <motion.h1
-          className="text-4xl font-medium"
+          className="text-xl font-medium text-neutral-300"
           variants={variants}
           initial="hidden"
           animate={show}
           transition={{ delay: 1 }}
         >
-          Hi,I'm Debojit
+          Hi, I&apos;m Debojit
         </motion.h1>
-        <div>
+        <div className="leading-tight">
           <motion.p
-            className="text-5xl font-black text-neutral-300"
+            className="text-2xl font-semibold text-neutral-300"
             variants={variants}
             initial="hidden"
             animate={show}
@@ -87,14 +87,14 @@ const HeroText = () => {
             <FlipWords
               words={words}
               running={ready}
-              className="font-bold text-white text-[clamp(2.5rem,13vw,4.5rem)]"
+              className="font-black text-white leading-[1.05] text-[clamp(2.75rem,14vw,4.5rem)]"
               // Phones: no 2x scale / sideways slide on exit. That animation made
               // the page wider than the screen, so phones kept re-zooming.
               exit={{ opacity: 0, y: -24, filter: "blur(8px)", position: "absolute", left: 0, right: 0 }}
             />
           </motion.div>
           <motion.p
-            className="text-4xl font-black text-neutral300"
+            className="text-2xl font-semibold text-neutral-300"
             variants={variants}
             initial="hidden"
             animate={show}

@@ -46,7 +46,7 @@ export const Timeline = ({ data }) => (
                     className={`w-2 h-2 rounded-full shrink-0 ${item.current ? "animate-pulse" : ""}`}
                     style={{ background: accent, boxShadow: `0 0 8px ${accent}99` }}
                   />
-                  <h3 className="text-[15px] font-semibold text-white truncate">{item.title}</h3>
+                  <h3 className="min-w-0 text-[15px] font-semibold leading-snug text-white md:truncate">{item.title}</h3>
                 </div>
                 <p className="mt-1 pl-4 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[13px]">
                   <span className="font-medium" style={{ color: accent }}>{company}</span>
