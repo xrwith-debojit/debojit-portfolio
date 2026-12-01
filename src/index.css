@@ -469,42 +469,53 @@ body {
   opacity: var(--glass, 1);
 }
 
-/* Phones: the popup's "View Project" button in the dock's liquid glass, tinted purple.
+/* The project popup's "View Project" button in the dock's liquid glass, tinted purple.
    The filter goes through a variable so the CSS minifier keeps the unprefixed property. */
-@media (max-width: 767px) {
-  .glass-cta {
-    --glass-filter: blur(10px) saturate(190%) brightness(1.1);
-    position: relative;
-    isolation: isolate;
-    border-color: transparent;
-  }
-  .glass-cta::before,
-  .glass-cta::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-  }
+.glass-cta {
+  --glass-filter: blur(10px) saturate(190%) brightness(1.1);
+  position: relative;
+  isolation: isolate;
+  border-color: transparent;
+}
+.glass-cta::before,
+.glass-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.glass-cta::before {
+  z-index: -2;
+  -webkit-backdrop-filter: var(--glass-filter);
+}
+@supports (backdrop-filter: blur(1px)) {
   .glass-cta::before {
-    z-index: -2;
-    -webkit-backdrop-filter: var(--glass-filter);
+    backdrop-filter: var(--glass-filter);
   }
-  @supports (backdrop-filter: blur(1px)) {
-    .glass-cta::before {
-      backdrop-filter: var(--glass-filter);
-    }
-  }
-  .glass-cta::after {
-    z-index: -1;
-    background: linear-gradient(180deg, #ffffff30, #fff0 55%), rgba(92, 51, 204, 0.5);
-    box-shadow:
-      rgba(255, 255, 255, 0.45) 0 1px inset,
-      rgba(255, 255, 255, 0.08) 0 -1px inset,
-      rgba(255, 255, 255, 0.16) 1px 0 inset,
-      rgba(255, 255, 255, 0.16) -1px 0 inset,
-      rgba(92, 51, 204, 0.75) 0 12px 30px -14px;
-  }
+}
+.glass-cta::after {
+  z-index: -1;
+  background: linear-gradient(180deg, #ffffff30, #fff0 55%), rgba(92, 51, 204, 0.5);
+  box-shadow:
+    rgba(255, 255, 255, 0.45) 0 1px inset,
+    rgba(255, 255, 255, 0.08) 0 -1px inset,
+    rgba(255, 255, 255, 0.16) 1px 0 inset,
+    rgba(255, 255, 255, 0.16) -1px 0 inset,
+    rgba(92, 51, 204, 0.75) 0 12px 30px -14px;
+}
+
+/* Glass edge for the project popup: a 1px light-catching gradient border, bright at the
+   top-left, fading along the sides, with a purple glint at the bottom-right. */
+.glass-frame {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(160deg, #161a31 0%, #06091f 100%) padding-box,
+    linear-gradient(160deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.16) 22%,
+      rgba(255, 255, 255, 0.07) 55%, rgba(167, 139, 250, 0.22) 80%, rgba(167, 139, 250, 0.55) 100%) border-box;
+  box-shadow:
+    0 25px 60px -15px rgba(0, 0, 0, 0.65),
+    0 0 40px -12px rgba(122, 87, 219, 0.35);
 }
 
 /* Name pill — same glass as the dock, fades via --glass while it merges into the dock */

@@ -17,6 +17,7 @@ const Project = ({
   extraLinks,
   noLink,
   image,
+  cleanBanner,
   tags,
   setPreview,
 }) => {
@@ -133,6 +134,7 @@ const Project = ({
           description={description}
           subDescription={subDescription}
           image={image}
+          cleanBanner={cleanBanner}
           tags={tags}
           href={href}
           extraLinks={extraLinks}

@@ -86,20 +86,22 @@ export const myProjects = [
   },
   {
     id: 2,
-    title: "RealityDrop | Markerless AR Object Placement & Interaction App",
+    title: "RealityDrop | Search Any 3D Model in AR",
     description:
-      "An AR application that allows users to place and interact with 3D models in real-world space using mobile devices.",
+      "One search box, millions of 3D models: find anything from furniture to Ferraris to animated characters and place it in your own space in AR.",
     subDescription: [
-      "Built a Unity-based AR application using AR Foundation for markerless tracking.",
-      "Implemented object interaction features like scale, rotate, and anchor using XR Interaction Toolkit.",
-      "Integrated APIs to fetch and load 3D models dynamically.",
-      "Optimized user flow to reduce setup time and improve interaction accuracy.",
+      "Search Sketchfab's library of millions of 3D models in the app and load any result into AR at runtime.",
+      "Built markerless placement with AR Foundation, using plane detection and surface tracking.",
+      "Move, scale, rotate and anchor objects with XR Interaction Toolkit, including animated models.",
+      "Capture snapshots of the AR scene and share them straight from the app.",
     ],
-    href: "https://www.linkedin.com/posts/connectwith-debojitghosh_augmentedreality-unity3d-arcore-activity-7367934398937120769-hogN?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEksQLgByly_V2bEFLZBNGq6fGTZybbLQKc",
+    href: "https://www.linkedin.com/feed/update/urn:li:activity:7529112311895117824/",
     logo: "",
-    image: "/assets/projects/RealityDrop.webp",
+    image: "/assets/projects/RealityDropShowcase.webp",
+    // show the banner uncovered in the popup, with the name and description below it
+    cleanBanner: true,
     // JPG link preview for the project page (WebP previews are unreliable on some platforms)
-    ogImage: "/assets/projects/og/RealityDrop.jpg",
+    ogImage: "/assets/projects/og/RealityDropShowcase.jpg",
     tags: [
       {
         id: 1,
@@ -114,12 +116,12 @@ export const myProjects = [
       {
         id: 3,
         name: "Sketchfab API",
-        path: "/assets/logos/efcore.png",
+        path: "/assets/logos/cube.png",
       },
       {
         id: 4,
         name: "XR Toolkit",
-        path: "/assets/logos/tailwindcss.svg",
+        path: "/assets/logos/unity.png",
       },
     ],
   },
