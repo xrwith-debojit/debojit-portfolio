@@ -148,7 +148,7 @@ const NAV_LINKS = [
   { label: "Home",     href: "#home"      },
   { label: "About",    href: "#about"     },
   { label: "Projects", href: "#work"      },
-  { label: "Journey",  href: "#academics" },
+  { label: "Experience", href: "#academics" },
   { label: "Contact",  href: "#contact"   },
 ];
 
@@ -261,13 +261,13 @@ const Navbar = () => {
   // Skip the item fade-in on the very first paint; only fade items the dock reveals later.
   const hasMounted = useRef(false);
   useEffect(() => { hasMounted.current = true; }, []);
-  // The standalone name pill only fits beside the expanded dock from 1200px up.
+  // The standalone name pill only fits beside the expanded dock from 1240px up.
   const [wideScreen, setWideScreen] = useState(
-    () => typeof window !== "undefined" && window.matchMedia("(min-width: 1200px)").matches
+    () => typeof window !== "undefined" && window.matchMedia("(min-width: 1240px)").matches
   );
 
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1200px)");
+    const mq = window.matchMedia("(min-width: 1240px)");
     const onChange = (e) => setWideScreen(e.matches);
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);

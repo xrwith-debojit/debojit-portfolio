@@ -117,17 +117,6 @@
     }
   }
 }
-/* Footer: slow ticker of disciplines */
-@keyframes footer-ticker {
-  to { transform: translateX(-50%); }
-}
-.footer-ticker {
-  animation: footer-ticker 48s linear infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .footer-ticker { animation: none; }
-}
-
 /* Safety net: nothing may make the page wider than the phone screen
    (a wider page makes mobile browsers zoom out / re-zoom). */
 html {
@@ -471,6 +460,26 @@ body {
     brightness(calc(1 + var(--glass, 1) * 0.1));
 }
 .brand-pill::after {
+  opacity: var(--glass, 1);
+}
+
+/* Hero experience tiles — same liquid glass as the dock, glass strength via --glass */
+.glass-tile {
+  --glass-filter: blur(calc(var(--glass, 1) * 14px)) saturate(calc(100% + var(--glass, 1) * 100%))
+    brightness(calc(1 + var(--glass, 1) * 0.1));
+  padding: 12px 18px;
+}
+.glass-tile::after {
+  opacity: var(--glass, 1);
+}
+
+/* Experience rows — simple liquid glass, glass strength via --glass */
+.exp-row {
+  --glass-filter: blur(calc(var(--glass, 1) * 14px)) saturate(calc(100% + var(--glass, 1) * 100%))
+    brightness(calc(1 + var(--glass, 1) * 0.1));
+  padding: 16px 22px;
+}
+.exp-row::after {
   opacity: var(--glass, 1);
 }
 

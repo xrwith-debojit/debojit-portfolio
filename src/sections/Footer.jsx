@@ -1,15 +1,6 @@
 import { motion } from "motion/react";
 import { mySocials } from "../constants";
 
-const DISCIPLINES = [
-  "XR Development",
-  "Agentic AI",
-  "Unity",
-  "AR Foundation",
-  "Full-Stack",
-  "Spatial Computing",
-];
-
 const linkedIn = mySocials.find((s) => s.name.toLowerCase() === "linkedin")?.href;
 
 const NAV = [
@@ -39,18 +30,10 @@ const linkClass =
 
 const Footer = () => (
   <footer className="relative bg-primary font-syne">
-    {/* Ticker of disciplines (decorative) */}
-    <div className="overflow-hidden border-y border-white/[0.07] py-3.5" aria-hidden="true">
-      <div className="footer-ticker flex w-max">
-        {[...DISCIPLINES, ...DISCIPLINES].map((d, i) => (
-          <span
-            key={i}
-            className="whitespace-nowrap pr-[2.4em] text-xs font-semibold uppercase tracking-[0.24em] text-[#5f6479]"
-          >
-            {d}
-          </span>
-        ))}
-      </div>
+    {/* Faded separator: a hairline that fades out at both ends, with a soft glow in the middle */}
+    <div className="relative h-px" aria-hidden="true">
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.14)_30%,rgba(167,139,250,0.45)_50%,rgba(255,255,255,0.14)_70%,transparent)]" />
+      <div className="pointer-events-none absolute left-1/2 top-0 h-16 w-[min(560px,70%)] -translate-x-1/2 bg-[radial-gradient(ellipse_at_top,rgba(122,87,219,0.18),transparent_70%)]" />
     </div>
 
     <div className="mx-auto max-w-7xl c-space">
@@ -64,7 +47,7 @@ const Footer = () => (
             Debojit Ghosh
           </motion.p>
           <motion.p {...fadeUp(0.12)} className="mt-2.5 text-sm font-medium text-[#7d8296]">
-            XR Developer · Wavelaps
+            Innovative Developer
           </motion.p>
         </div>
 

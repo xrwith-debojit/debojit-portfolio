@@ -6,6 +6,19 @@ import ParallaxBackground from "../components/parallaxBackground";
 import { useIntroReady } from "../App";
 import { useOnScreen } from "../utils/useOnScreen";
 
+// Experience tiles share the dock's liquid glass. The glass fades in through --glass
+// (not opacity, which makes Chrome drop the backdrop blur until the fade ends).
+const glassTileIn = (delay) => ({
+  initial: { "--glass": 0, opacity: 0, y: 8 },
+  animate: { "--glass": 1, opacity: 1, y: 0 },
+  transition: {
+    delay,
+    duration: 0.5,
+    ease: [0.4, 0, 0.2, 1],
+    opacity: { delay, duration: 0.01 },
+  },
+});
+
 const HeroScene = lazy(() => import("./HeroScene"));
 
 const ConfirmModal = ({ name, url, color, onConfirm, onCancel }) => (
@@ -132,44 +145,44 @@ const Hero = () => {
         <motion.a
           href="https://wavelaps.com/"
           onClick={(e) => handleClick(e, "Wavelaps", "https://wavelaps.com/", "#7a57db")}
-          className="flex flex-col items-end gap-1.5 px-4 py-3 rounded-2xl border border-lavender/20 bg-midnight/80 backdrop-blur-sm hover:border-lavender/50 transition-all duration-300 group cursor-pointer"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.7, duration: 0.5 }}
+          className="glass-tile liquid flex flex-col items-end group cursor-pointer"
+          style={{ borderRadius: 24 }}
+          {...glassTileIn(0.7)}
         >
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-lavender animate-pulse" />
+          <span className="dock-lens opacity-0 group-hover:opacity-100 transition-opacity duration-200" style={{ borderRadius: "inherit" }} />
+          <div className="relative flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-[#a78bfa] animate-pulse" />
             <span className="text-sm font-semibold text-white">Associate Interactive Developer</span>
           </div>
-          <span className="text-xs text-neutral-400 group-hover:text-lavender transition-colors">Wavelaps · Sept 2026–Present</span>
+          <span className="relative mt-1.5 text-xs text-white/55 group-hover:text-[#a78bfa] transition-colors">Wavelaps · Sept 2026–Present</span>
         </motion.a>
         <motion.a
           href="https://www.volgainfosys.com/"
           onClick={(e) => handleClick(e, "Volga Infosys", "https://www.volgainfosys.com/", "#7a57db")}
-          className="hidden sm:flex flex-col items-end gap-1.5 px-4 py-3 rounded-2xl border border-neutral-600/20 bg-midnight/80 backdrop-blur-sm hover:border-neutral-500/40 transition-all duration-300 group cursor-pointer"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.0, duration: 0.5 }}
+          className="glass-tile liquid hidden sm:flex flex-col items-end group cursor-pointer"
+          style={{ borderRadius: 24 }}
+          {...glassTileIn(1.0)}
         >
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-neutral-500" />
-            <span className="text-sm font-semibold text-neutral-300">Unity Developer</span>
+          <span className="dock-lens opacity-0 group-hover:opacity-100 transition-opacity duration-200" style={{ borderRadius: "inherit" }} />
+          <div className="relative flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-white/35" />
+            <span className="text-sm font-semibold text-white/75 group-hover:text-white transition-colors">Unity Developer</span>
           </div>
-          <span className="text-xs text-neutral-500 group-hover:text-neutral-400 transition-colors">Volga Infosys · Mar 2026–Sept 2026</span>
+          <span className="relative mt-1.5 text-xs text-white/45 group-hover:text-white/70 transition-colors">Volga Infosys · Mar 2026–Sept 2026</span>
         </motion.a>
         <motion.a
           href="https://gitcservices.com/"
           onClick={(e) => handleClick(e, "GITCS", "https://gitcservices.com/", "#7a57db")}
-          className="hidden sm:flex flex-col items-end gap-1.5 px-4 py-3 rounded-2xl border border-neutral-600/20 bg-midnight/80 backdrop-blur-sm hover:border-neutral-500/40 transition-all duration-300 group cursor-pointer"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.3, duration: 0.5 }}
+          className="glass-tile liquid hidden sm:flex flex-col items-end group cursor-pointer"
+          style={{ borderRadius: 24 }}
+          {...glassTileIn(1.3)}
         >
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-neutral-500" />
-            <span className="text-sm font-semibold text-neutral-300">AI Developer Intern</span>
+          <span className="dock-lens opacity-0 group-hover:opacity-100 transition-opacity duration-200" style={{ borderRadius: "inherit" }} />
+          <div className="relative flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-white/35" />
+            <span className="text-sm font-semibold text-white/75 group-hover:text-white transition-colors">AI Developer Intern</span>
           </div>
-          <span className="text-xs text-neutral-500 group-hover:text-neutral-400 transition-colors">GITCS · Dec 2025–Apr 2026</span>
+          <span className="relative mt-1.5 text-xs text-white/45 group-hover:text-white/70 transition-colors">GITCS · Dec 2025–Apr 2026</span>
         </motion.a>
       </div>
       <figure

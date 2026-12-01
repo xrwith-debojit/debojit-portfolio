@@ -1,6 +1,9 @@
 import { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "motion/react";
 
+// Pending "remove the popup's history entry" timer (see the history effect below).
+let pendingHistoryBack = null;
+
 const ProjectDetails = ({
   title,
   description,
@@ -29,7 +32,15 @@ const ProjectDetails = ({
   const closeRef = useRef(closeModal);
   closeRef.current = closeModal;
   useEffect(() => {
-    window.history.pushState({ projectModal: true }, "");
+    // React StrictMode (dev) mounts → unmounts → re-mounts effects. Removing the history
+    // entry is deferred a tick, so an immediate re-mount reuses the entry instead of its
+    // history.back() landing on the fresh popup and closing it straight away.
+    if (pendingHistoryBack) {
+      clearTimeout(pendingHistoryBack);
+      pendingHistoryBack = null;
+    } else {
+      window.history.pushState({ projectModal: true }, "");
+    }
     let closedByBack = false;
     const onPop = () => {
       if (window.history.state?.projectModal) return;
@@ -40,7 +51,12 @@ const ProjectDetails = ({
     return () => {
       window.removeEventListener("popstate", onPop);
       // Closed with the X / Escape / backdrop: remove the extra history entry
-      if (!closedByBack && window.history.state?.projectModal) window.history.back();
+      if (!closedByBack && window.history.state?.projectModal) {
+        pendingHistoryBack = setTimeout(() => {
+          pendingHistoryBack = null;
+          if (window.history.state?.projectModal) window.history.back();
+        }, 0);
+      }
     };
   }, []);
 

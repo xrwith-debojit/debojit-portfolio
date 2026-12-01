@@ -2,7 +2,6 @@ import emailjs from "@emailjs/browser";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import Alert from "../components/Alert";
-import { Particles } from "../components/Particles";
 import { mySocials } from "../constants";
 import { useHiddenProjects } from "../App";
 
@@ -230,7 +229,6 @@ const Contact = () => {
 
   return (
     <section id="contact" className="relative c-space mt-20 md:mt-30 pb-10">
-      <Particles className="absolute inset-0 -z-50" quantity={80} ease={80} color="#ffffff" refresh />
 
       {/* Header */}
       <div className="flex items-end gap-4 mb-12">

@@ -89,7 +89,7 @@ const projectJsonLd = (p) => ({
   name: p.name,
   headline: `${p.name}${p.sub ? " – " + p.sub : ""}`,
   description: p.description,
-  image: abs(p.image),
+  image: abs(p.ogImage || p.image),
   keywords: p.tags.map((t) => t.name).join(", "),
   inLanguage: "en",
   author: { "@type": "Person", "@id": personId, name: SITE.name, url: `${SITE.url}/` },
@@ -187,7 +187,7 @@ const projectPage = (p) => {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    ${headTags({ title, description: p.description, url, image: abs(p.image), type: "article", jsonLd: projectJsonLd(p) })}
+    ${headTags({ title, description: p.description, url, image: abs(p.ogImage || p.image), type: "article", jsonLd: projectJsonLd(p) })}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&family=Funnel+Display:wght@400;500;600&display=swap" />

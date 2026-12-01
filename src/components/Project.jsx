@@ -37,10 +37,19 @@ const Project = ({
         viewport={{ once: true, margin: "-60px" }}
         transition={{ duration: 0.45, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
       >
-        {/* Card border + bg */}
+        {/* Card border + frosted bg: the page's star field shows through blurred.
+            Inline style on purpose: the production CSS minifier rewrites a backdrop-filter
+            rule to the -webkit- prefix only, which Chrome ignores. */}
         <div
-          className="absolute inset-0 rounded-2xl border border-white/[0.06] bg-gradient-to-br from-white/[0.02] to-transparent opacity-100 group-hover:border-lavender/20 group-hover:from-lavender/[0.04] transition-all duration-300 pointer-events-none"
-          style={{ boxShadow: "inset 0 1px 0 rgba(255,255,255,0.04)" }}
+          className="absolute inset-0 rounded-2xl border border-white/[0.08] group-hover:border-lavender/30 transition-colors duration-300 pointer-events-none"
+          style={{
+            // Clear glass: a light sheen on top, stars still visible through it (only softened)
+            background: "linear-gradient(180deg, rgba(255,255,255,0.035) 0%, rgba(255,255,255,0) 60%)",
+            boxShadow:
+              "inset 0 1px 0 rgba(255,255,255,0.16), inset 0 -1px 0 rgba(255,255,255,0.03), inset 1px 0 0 rgba(255,255,255,0.04), inset -1px 0 0 rgba(255,255,255,0.04)",
+            backdropFilter: "blur(1.5px) saturate(140%)",
+            WebkitBackdropFilter: "blur(1.5px) saturate(140%)",
+          }}
         />
         {/* Hover glow */}
         <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
@@ -116,18 +125,6 @@ const Project = ({
           </div>
         </div>
       </motion.div>
-
-      {/* Divider */}
-      <div className="relative h-px w-full overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-neutral-800/60 to-transparent" />
-        <motion.div
-          className="absolute inset-0 bg-gradient-to-r from-transparent via-lavender/20 to-transparent"
-          initial={{ x: "-100%" }}
-          whileInView={{ x: "100%" }}
-          viewport={{ once: true }}
-          transition={{ duration: 1.2, delay: index * 0.06 + 0.3, ease: "easeInOut" }}
-        />
-      </div>
 
       {isOpen && (
         <ProjectDetails

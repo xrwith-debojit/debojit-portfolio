@@ -17,7 +17,9 @@ export const myProjects = [
       },
     ],
     logo: "",
-    image: "/assets/projects/EngineVR.png",
+    image: "/assets/projects/EngineVR.webp",
+    // JPG link preview for the project page (WebP previews are unreliable on some platforms)
+    ogImage: "/assets/projects/og/EngineVR.jpg",
     tags: [
       {
         id: 1,
@@ -55,7 +57,9 @@ export const myProjects = [
     ],
     href: "",
     logo: "",
-    image: "/assets/projects/VRDefenceSim.png",
+    image: "/assets/projects/VRDefenceSim.webp",
+    // JPG link preview for the project page (WebP previews are unreliable on some platforms)
+    ogImage: "/assets/projects/og/VRDefenceSim.jpg",
     tags: [
       {
         id: 1,
@@ -93,7 +97,9 @@ export const myProjects = [
     ],
     href: "https://www.linkedin.com/posts/connectwith-debojitghosh_augmentedreality-unity3d-arcore-activity-7367934398937120769-hogN?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEksQLgByly_V2bEFLZBNGq6fGTZybbLQKc",
     logo: "",
-    image: "/assets/projects/RealityDrop.png",
+    image: "/assets/projects/RealityDrop.webp",
+    // JPG link preview for the project page (WebP previews are unreliable on some platforms)
+    ogImage: "/assets/projects/og/RealityDrop.jpg",
     tags: [
       {
         id: 1,
@@ -130,7 +136,9 @@ export const myProjects = [
     ],
     href: "https://www.linkedin.com/posts/connectwith-debojitghosh_augmentedreality-unity3d-arfoundation-activity-7415061945059475457-pWuB?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEksQLgByly_V2bEFLZBNGq6fGTZybbLQKc",
     logo: "",
-    image: "/assets/projects/TryMyFurnitureImg.png",
+    image: "/assets/projects/TryMyFurnitureImg.webp",
+    // JPG link preview for the project page (WebP previews are unreliable on some platforms)
+    ogImage: "/assets/projects/og/TryMyFurnitureImg.jpg",
     tags: [
       {
         id: 1,
@@ -167,7 +175,9 @@ export const myProjects = [
     ],
     href: "https://www.linkedin.com/posts/connectwith-debojitghosh_augmentedreality-unity3d-arcore-activity-7353015614275276800-9z8W?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEksQLgByly_V2bEFLZBNGq6fGTZybbLQKc",
     logo: "",
-    image: "/assets/projects/JetTurbine.png",
+    image: "/assets/projects/JetTurbine.webp",
+    // JPG link preview for the project page (WebP previews are unreliable on some platforms)
+    ogImage: "/assets/projects/og/JetTurbine.jpg",
     tags: [
       {
         id: 1,
@@ -204,7 +214,9 @@ export const myProjects = [
     ],
     href: "https://www.linkedin.com/posts/connectwith-debojitghosh_gamedevelopment-unity-unity2d-activity-7352317725932752896-G-II?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEksQLgByly_V2bEFLZBNGq6fGTZybbLQKc",
     logo: "",
-    image: "/assets/projects/SpaceQuest2D.png",
+    image: "/assets/projects/SpaceQuest2D.webp",
+    // JPG link preview for the project page (WebP previews are unreliable on some platforms)
+    ogImage: "/assets/projects/og/SpaceQuest2D.jpg",
     tags: [
       {
         id: 1,
@@ -241,7 +253,9 @@ export const myProjects = [
     ],
     href: "https://www.linkedin.com/posts/connectwith-debojitghosh_augmentedreality-unity3d-arfoundation-activity-7407703639550496768-oeOK?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEksQLgByly_V2bEFLZBNGq6fGTZybbLQKc",
     logo: "",
-    image: "/assets/projects/ComparisonAppImg.jpg",
+    image: "/assets/projects/ComparisonAppImg.webp",
+    // JPG link preview for the project page (WebP previews are unreliable on some platforms)
+    ogImage: "/assets/projects/og/ComparisonAppImg.jpg",
     tags: [
       {
         id: 1,
@@ -277,7 +291,9 @@ export const myProjects = [
     ],
     href: "https://agentic-ai-1-z3sp.onrender.com/",
     logo: "",
-    image: "/assets/projects/AdaptiveLearning.png",
+    image: "/assets/projects/AdaptiveLearning.webp",
+    // JPG link preview for the project page (WebP previews are unreliable on some platforms)
+    ogImage: "/assets/projects/og/AdaptiveLearning.jpg",
     tags: [
       {
         id: 1,
@@ -316,7 +332,9 @@ export const myProjects = [
     href: "",
     noLink: true,
     logo: "",
-    image: "/assets/projects/bookworm.png",
+    image: "/assets/projects/bookworm.webp",
+    // JPG link preview for the project page (WebP previews are unreliable on some platforms)
+    ogImage: "/assets/projects/og/bookworm.jpg",
     tags: [
       {
         id: 1,
@@ -362,52 +380,44 @@ export const mySocials = [
 
 export const experiences = [
   {
-    title: "XR Developer",
-    job: "Immersive AR & Spatial Computing",
-    date: "2023–Present",
+    title: "Associate Interactive Developer",
+    summary: "WebAR & 3D brand campaigns for HDFC Bank, Tsingtao and The Collective; 60 FPS on mobile.",
+    points: ["Fixed AR placement drift with 3-layer world anchoring.", "Built the company CMS with Groq LLM drafting and PR previews."],
+    job: "Wavelaps · New Delhi",
+    date: "Sep 2026 – Present",
+    current: true,
     contents: [
-      "Built immersive XR applications using Unity Engine and modern spatial computing principles.",
-      "Implemented marker-based and markerless AR using AR Foundation.",
-      "Designed interactive experiences with Unity XR Interaction Toolkit.",
-      "Integrated ARCore, ARKit, and Vuforia for real-world tracking and recognition.",
-      "Explored OpenXR for cross-platform XR compatibility."
-    ],
-  },
-    {
-    title: "Agentic AI Developer",
-    job: "Autonomous & Intelligent Systems",
-    date: "2025–Present",
-    contents: [
-      "Built agentic AI systems using LLMs with reasoning, memory, and tool usage.",
-      "Developed intelligent workflows using LangChain and OpenAI APIs.",
-      "Implemented autonomous task execution and decision-making pipelines.",
-      "Explored multi-agent systems and real-world AI integrations."
-    ],
-  },
-
-  {
-    title: "Quantum Computing",
-    job: "Quantum Cryptography & QKD",
-    date: "2025",
-    contents: [
-      "Built a quantum-secured VOIP model using the BB84 protocol.",
-      "Applied Hadamard gates for quantum key encoding and exchange.",
-      "Combined quantum key distribution with Fernet encryption.",
-      "Focused on eavesdropping detection via quantum measurement."
+      "Shipped 3 WebAR/3D brand campaigns (HDFC Bank Festive Treats, Tsingtao Lunar New Year AR and The Collective's Pass the Spark) with Three.js and 8th Wall.",
+      "Fixed AR placement drift with 3-layer world anchoring while holding 60 FPS on mobile.",
+      "Cut 3D model payloads from 17 MB to ~6 MB with Draco and gzip, and JS bundles from 350 KB to 235 KB.",
+      "Built the company CMS (React, Cloudflare Workers, R2) with Groq LLM drafting and PR-based preview publishing.",
     ],
   },
   {
-  title: "Full-Stack Web Developer",
-  job: "Web & Application Development",
-  date: "2023–Present",
-  contents: [
-    "Built scalable web applications using React and the MERN stack.",
-    "Developed RESTful APIs with Node.js, Express, and MongoDB.",
-    "Implemented backend services using Python FastAPI.",
-    "Created dashboards and prototypes using Streamlit."
-  ],
-},
-
+    title: "Unity Developer Intern",
+    summary: "VR defence training simulator and EngineeringVR for IIT Roorkee; setup cut from ~3 hrs to ~3 min.",
+    points: ["Real-time multi-device sync over LAN on a client-server setup.", "X-Ray, DIY Assembly and Show Working modes for engine training."],
+    job: "Volga Infosys · Ludhiana",
+    date: "Mar 2026 – Sep 2026",
+    contents: [
+      "Built a VR aircraft training simulator for Indian Defence with 2 synced radar stations on a client-server architecture.",
+      "Developed EngineeringVR for IIT Roorkee with X-Ray, Separated View, DIY Assembly and Show Working modes.",
+      "Automated engine setup with a Groq LLM tool, cutting it from ~3 hours to ~3 minutes.",
+      "Synced live aircraft coordinates, distance and positional tracking across LAN devices in real time.",
+    ],
+  },
+  {
+    title: "AI Developer Intern",
+    summary: "AI-powered apps, LLM agents and multi-step agentic workflows.",
+    points: ["LLM agents with reasoning, memory and tool usage.", "Prototyped multi-agent systems for real-world integrations."],
+    job: "GITCS · Guwahati",
+    date: "Dec 2025 – Apr 2026",
+    contents: [
+      "Developed AI-powered applications and multi-step agentic workflows using LLMs and tool-calling.",
+      "Built LLM-based agents with reasoning, memory and tool usage.",
+      "Prototyped multi-agent systems for real-world integrations.",
+    ],
+  },
 ];
 
 export const reviews = [

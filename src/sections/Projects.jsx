@@ -2,7 +2,6 @@ import { useState } from "react";
 import Project from "../components/Project";
 import { myProjects } from "../constants";
 import { motion, useMotionValue, useSpring } from "motion/react";
-import { Particles } from "../components/Particles";
 import { useHiddenProjects } from "../App";
 
 const Projects = () => {
@@ -38,7 +37,6 @@ const Projects = () => {
       onMouseMove={handleMouseMove}
       className="relative c-space section-spacing"
     >
-      <Particles className="absolute inset-0 -z-10" quantity={120} ease={80} color="#ffffff" refresh />
       {/* Header */}
       <div className="flex items-end gap-4 mb-3">
         <h2 className="text-heading">Selected Projects</h2>
@@ -51,9 +49,6 @@ const Projects = () => {
       <p className="text-sm text-neutral-500 mb-10 max-w-lg">
         A collection of XR, AI, and full-stack builds — click any project to explore details.
       </p>
-
-      {/* Top divider */}
-      <div className="bg-gradient-to-r from-transparent via-neutral-700 to-transparent h-px w-full" />
 
       {/* Project list */}
       {filteredProjects.map((project, index) => (

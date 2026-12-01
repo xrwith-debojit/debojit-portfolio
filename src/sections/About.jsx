@@ -3,13 +3,11 @@ import Card from "../components/Card";
 import CopyEmailButton from "../components/CopyEmailButton";
 import { Frameworks } from "../components/Frameworks";
 import { Globe } from "../components/globe";
-import { Particles } from "../components/Particles";
 
 const About = () => {
   const grid2Container = useRef();
   return (
     <section className="relative c-space section-spacing font-syne" id="about">
-      <Particles className="absolute inset-0 -z-10" quantity={120} ease={80} color="#ffffff" refresh />
       <div className="flex items-end gap-4 mb-0">
         <h2 className="text-heading">About Me</h2>
         <span className="mb-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-lavender/10 border border-lavender/20 text-lavender/70 tracking-widest">
