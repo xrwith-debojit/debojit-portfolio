@@ -294,14 +294,17 @@ const Navbar = () => {
 
   return (
     <header>
-      {/* Logo — top left */}
+      {/* Logo — top left, in the same liquid-glass pill as the dock */}
       <a
         href="#home"
         onClick={(e) => handleClick(e, "#home")}
-        className="fixed z-50 hidden sm:flex items-center h-[60px] left-[max(20px,calc((100vw-80rem)/2+20px))] text-xl font-bold text-neutral-400 hover:text-white transition-colors duration-200"
+        className="fixed z-50 hidden min-[1200px]:flex items-center h-[60px] left-[max(20px,calc((100vw-80rem)/2+20px))] text-xl font-bold text-white/80 hover:text-white transition-colors duration-200"
         style={{ top: "max(14px, env(safe-area-inset-top))" }}
       >
-        Debojit Ghosh
+        {/* .liquid sets position: relative, so it lives on an inner pill to keep the link fixed */}
+        <span className="liquid flex items-center h-full px-6" style={{ borderRadius: 999 }}>
+          Debojit Ghosh
+        </span>
       </a>
 
       {/* Floating dock */}
