@@ -297,10 +297,19 @@ body {
   border-radius: inherit;
   pointer-events: none;
 }
+/* The filter goes through a variable: the production CSS minifier otherwise rewrites
+   backdrop-filter to the -webkit- prefix only, which Chrome ignores (no blur when hosted). */
+.liquid {
+  --glass-filter: blur(14px) saturate(200%) brightness(1.1);
+}
 .liquid::before {
   z-index: -2;
-  backdrop-filter: blur(14px) saturate(200%) brightness(1.1);
-  -webkit-backdrop-filter: blur(14px) saturate(200%) brightness(1.1);
+  -webkit-backdrop-filter: var(--glass-filter);
+}
+@supports (backdrop-filter: blur(1px)) {
+  .liquid::before {
+    backdrop-filter: var(--glass-filter);
+  }
 }
 .liquid::after {
   z-index: -1;
@@ -448,10 +457,8 @@ body {
   z-index: 0;
 }
 /* Glass strength is driven by --glass (0 → 1) so it can fade without opacity */
-.dock-menu::before {
-  backdrop-filter: blur(calc(var(--glass, 1) * 14px)) saturate(calc(100% + var(--glass, 1) * 100%))
-    brightness(calc(1 + var(--glass, 1) * 0.1));
-  -webkit-backdrop-filter: blur(calc(var(--glass, 1) * 14px)) saturate(calc(100% + var(--glass, 1) * 100%))
+.dock-menu {
+  --glass-filter: blur(calc(var(--glass, 1) * 14px)) saturate(calc(100% + var(--glass, 1) * 100%))
     brightness(calc(1 + var(--glass, 1) * 0.1));
 }
 .dock-menu::after {
