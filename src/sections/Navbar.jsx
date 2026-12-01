@@ -231,12 +231,36 @@ const EXPAND_BEFORE = 160;
 // Springy layout transition for the dock shrinking / growing.
 const DOCK_SPRING = { type: "spring", stiffness: 500, damping: 37, mass: 1 };
 
+// Name pill <-> dock: position/size ride the dock's spring so pill and dock move as one;
+// the glass (--glass) fades on a short ease so it is gone right as the pill lands.
+const BRAND_TRANSITION = {
+  layout: DOCK_SPRING,
+  default: { duration: 0.32, ease: [0.4, 0, 0.2, 1] },
+};
+// Into the dock: hold the pill's glass while it is still outside the dock, then let it
+// drop away (ease-in) right as the pill lands (~250ms, when the spring settles).
+const BRAND_INTO_DOCK = {
+  layout: DOCK_SPRING,
+  default: { duration: 0.26, ease: [0.55, 0, 1, 0.45] },
+};
+
 const Navbar = () => {
   const active = useActiveSection();
   const [collapsed, setCollapsed] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [touchOpen, setTouchOpen] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
+  // The standalone name pill only fits beside the expanded dock from 1200px up.
+  const [wideScreen, setWideScreen] = useState(
+    () => typeof window !== "undefined" && window.matchMedia("(min-width: 1200px)").matches
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1200px)");
+    const onChange = (e) => setWideScreen(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
 
   useEffect(() => {
     let lastY = window.scrollY;
@@ -294,18 +318,33 @@ const Navbar = () => {
 
   return (
     <header>
-      {/* Logo — top left, in the same liquid-glass pill as the dock */}
-      <a
-        href="#home"
-        onClick={(e) => handleClick(e, "#home")}
-        className="fixed z-50 hidden min-[1200px]:flex items-center h-[60px] left-[max(20px,calc((100vw-80rem)/2+20px))] text-xl font-bold text-white/80 hover:text-white transition-colors duration-200"
-        style={{ top: "max(14px, env(safe-area-inset-top))" }}
-      >
-        {/* .liquid sets position: relative, so it lives on an inner pill to keep the link fixed */}
-        <span className="liquid flex items-center h-full px-6" style={{ borderRadius: 999 }}>
-          Debojit Ghosh
-        </span>
-      </a>
+      {/* Logo — top left in its own liquid-glass pill. Once the page is scrolled down the
+          whole pill (glass + name) travels into its slot in the dock on the dock's own spring,
+          and its glass dissolves into the dock's. Shared layoutIds, no exit animation, so
+          there is no cross-fade and the name stays fully visible the whole way. */}
+      {!collapsed && wideScreen && (
+        <a
+          href="#home"
+          onClick={(e) => handleClick(e, "#home")}
+          className="fixed z-50 flex items-center h-[60px] left-[max(20px,calc((100vw-80rem)/2+20px))] text-xl font-bold text-white/80 hover:text-white transition-colors duration-200"
+          style={{ top: "max(14px, env(safe-area-inset-top))" }}
+        >
+          {/* .liquid sets position: relative, so it lives on an inner pill to keep the link fixed.
+              The glass fades through --glass, not opacity, so the blur never pops. */}
+          <motion.span
+            layoutId="brand-shell"
+            className="brand-pill liquid flex items-center h-full px-6"
+            style={{ borderRadius: 999 }}
+            initial={{ "--glass": 0 }}
+            animate={{ "--glass": 1 }}
+            transition={BRAND_TRANSITION}
+          >
+            <motion.span layoutId="brand-name" transition={BRAND_TRANSITION} className="relative z-[1] whitespace-nowrap">
+              Debojit Ghosh
+            </motion.span>
+          </motion.span>
+        </a>
+      )}
 
       {/* Floating dock */}
       <div className="dock-wrap">
@@ -321,6 +360,28 @@ const Navbar = () => {
           onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setHovered(false); }}
           onClickCapture={handleDockClickCapture}
         >
+          {collapsed && (
+            <motion.div key="brand" layout transition={DOCK_SPRING} className="dock-brand-wrap">
+              {/* Same glass shell as the standalone pill; it arrives with full glass and
+                  dissolves into the dock's glass while it settles. */}
+              <motion.a
+                layoutId="brand-shell"
+                href="#home"
+                onClick={(e) => handleClick(e, "#home")}
+                className="dock-item dock-brand brand-pill liquid"
+                style={{ borderRadius: 999 }}
+                initial={{ "--glass": wideScreen ? 1 : 0 }}
+                animate={{ "--glass": 0 }}
+                transition={BRAND_INTO_DOCK}
+              >
+                <motion.span layoutId="brand-name" transition={BRAND_INTO_DOCK} className="whitespace-nowrap">
+                  Debojit Ghosh
+                </motion.span>
+              </motion.a>
+              <span className="dock-brand-sep" aria-hidden="true" />
+            </motion.div>
+          )}
+
           {visibleLinks.map(({ label, href }) => {
             const id = href.slice(1);
             const isActive = active === id;
