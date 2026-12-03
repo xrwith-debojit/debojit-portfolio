@@ -2,6 +2,13 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { useHiddenProjects } from "../App";
 
+const CERTIFICATE_ICON = (
+  <svg viewBox="0 0 24 24" fill="none" className="w-[18px] h-[18px] shrink-0" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="12" cy="8" r="6" />
+    <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+  </svg>
+);
+
 const DROPDOWN_ITEMS = [
   {
     label: "View in browser",
@@ -38,6 +45,22 @@ const DROPDOWN_ITEMS = [
         <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z" />
       </svg>
     ),
+  },
+  {
+    label: "GITCS-certi",
+    href: "/GITCS_Certificate.pdf",
+    target: "_blank",
+    download: null,
+    unlockOnly: true,
+    icon: CERTIFICATE_ICON,
+  },
+  {
+    label: "Volga_certi",
+    href: "/Volga_Certificate.pdf",
+    target: "_blank",
+    download: null,
+    unlockOnly: true,
+    icon: CERTIFICATE_ICON,
   },
 ];
 
