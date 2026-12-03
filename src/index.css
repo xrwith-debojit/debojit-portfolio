@@ -460,6 +460,26 @@ body {
   position: absolute;
   z-index: 0;
 }
+.dock-submenu {
+  margin: 4px 6px 4px 22px;
+  padding-left: 10px;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+}
+.dock-submenu-item {
+  display: flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: color 0.2s, background-color 0.2s;
+}
+.dock-submenu-item:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
 /* Glass strength is driven by --glass (0 → 1) so it can fade without opacity */
 .dock-menu {
   --glass-filter: blur(calc(var(--glass, 1) * 14px)) saturate(calc(100% + var(--glass, 1) * 100%))

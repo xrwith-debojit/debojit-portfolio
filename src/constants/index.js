@@ -55,7 +55,7 @@ export const myProjects = [
       "Solved low-latency synchronization challenges to maintain real-time interaction across devices.",
       "Supported both same-system and cross-system deployment with stable client-server connection via IP address.",
     ],
-    href: "",
+    href: "https://drive.google.com/file/d/1-6bRds3hfsmRwCmjwowFayH6IiBRn_Mo/view",
     logo: "",
     image: "/assets/projects/VRDefenceSim.webp",
     // JPG link preview for the project page (WebP previews are unreliable on some platforms)
@@ -98,8 +98,6 @@ export const myProjects = [
     href: "https://www.linkedin.com/feed/update/urn:li:activity:7529112311895117824/",
     logo: "",
     image: "/assets/projects/RealityDropShowcase.webp",
-    // show the banner uncovered in the popup, with the name and description below it
-    cleanBanner: true,
     // JPG link preview for the project page (WebP previews are unreliable on some platforms)
     ogImage: "/assets/projects/og/RealityDropShowcase.jpg",
     tags: [

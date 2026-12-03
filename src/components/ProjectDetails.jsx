@@ -9,7 +9,6 @@ const ProjectDetails = ({
   description,
   subDescription,
   image,
-  cleanBanner,
   tags,
   href,
   extraLinks,
@@ -75,39 +74,27 @@ const ProjectDetails = ({
       >
         {/* Modal */}
         <motion.div
-          className={`relative w-full max-w-3xl max-h-[92dvh] md:max-h-[88dvh] flex flex-col rounded-[22px] md:rounded-2xl max-md:[&::-webkit-scrollbar]:hidden max-md:[scrollbar-width:none] overflow-y-auto ${cleanBanner ? "" : "roomy:overflow-hidden"} glass-frame [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-lavender/30`}
+          className="relative w-full max-w-3xl max-h-[92dvh] md:max-h-[88dvh] flex flex-col rounded-[22px] md:rounded-2xl max-md:[&::-webkit-scrollbar]:hidden max-md:[scrollbar-width:none] overflow-y-auto glass-frame [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-lavender/30"
           initial={{ opacity: 0, y: 40, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 20, scale: 0.97 }}
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
           onClick={(e) => e.stopPropagation()}
         >
-          {/* Header: image, with the title overlaid on roomy screens and stacked below it on phones */}
+          {/* Header: the whole picture, with the title on its faded bottom edge */}
           <div className="relative shrink-0">
-          {cleanBanner ? (
             <div className="relative w-full overflow-hidden bg-black">
               {/* The bottom of the picture fades to black behind the name and tagline,
                   then the black dissolves into the card, so there is no hard edge. */}
-              <img src={image} alt={title} className="block w-full h-auto" />
+              <img src={image} alt={title} className="block w-full h-auto object-cover object-top md:max-h-[391px] short:max-h-40" />
               <div
                 className="absolute inset-x-0 -bottom-px h-[38%]"
                 style={{ background: "linear-gradient(to top, #0e1125 0%, rgba(8,9,20,0.88) 30%, rgba(0,0,0,0.55) 58%, transparent 100%)" }}
               />
             </div>
-          ) : (
-          <div className="relative w-full md:aspect-video roomy:aspect-[16/7] short:aspect-auto short:h-28 overflow-hidden">
-            <img
-              src={image}
-              alt={title}
-              className="block w-full h-auto md:absolute md:inset-0 md:h-full md:object-cover short:absolute short:inset-0 short:h-full short:object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#06091f] via-transparent md:via-[#06091f]/30 to-transparent" />
-            <div className="hidden md:block absolute inset-0 bg-gradient-to-r from-[#06091f]/40 to-transparent" />
-          </div>
-          )}
 
-            {/* Title: below the image on phones, over it on roomy screens */}
-            <div className={`px-4 pt-3 md:px-6 md:pt-1 ${cleanBanner ? "relative -mt-8 md:-mt-16 [text-shadow:0_2px_12px_rgba(3,4,18,0.9)]" : "roomy:absolute roomy:bottom-0 roomy:left-0 roomy:p-6"}`}>
+            {/* Title: lifted onto the faded bottom edge of the picture */}
+            <div className="px-4 pt-3 md:px-6 md:pt-1 relative -mt-8 md:-mt-16 [text-shadow:0_2px_12px_rgba(3,4,18,0.9)]">
               <motion.h3
                 className="text-[22px] md:text-2xl roomy:text-3xl font-bold text-white leading-tight"
                 initial={{ opacity: 0, y: 12 }}
@@ -145,7 +132,7 @@ const ProjectDetails = ({
           </div>
 
           {/* Scrollable body */}
-          <div className={`p-4 space-y-4 md:p-6 md:space-y-6 ${cleanBanner ? "shrink-0" : "roomy:flex-1 roomy:min-h-0 roomy:overflow-y-auto"} [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-lavender/30`}>
+          <div className="p-4 space-y-4 md:p-6 md:space-y-6 shrink-0 [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-lavender/30">
 
             {/* Bullet points */}
             <ul className="space-y-2 max-md:rounded-2xl max-md:border max-md:border-white/10 max-md:bg-white/[0.04] max-md:p-3.5 md:space-y-3">

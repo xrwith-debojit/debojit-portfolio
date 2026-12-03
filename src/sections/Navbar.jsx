@@ -46,23 +46,74 @@ const DROPDOWN_ITEMS = [
       </svg>
     ),
   },
-  {
-    label: "GITCS-certi",
-    href: "/GITCS_Certificate.pdf",
-    target: "_blank",
-    download: null,
-    unlockOnly: true,
-    icon: CERTIFICATE_ICON,
-  },
-  {
-    label: "Volga_certi",
-    href: "/Volga_Certificate.pdf",
-    target: "_blank",
-    download: null,
-    unlockOnly: true,
-    icon: CERTIFICATE_ICON,
-  },
 ];
+
+// Also unlock-only; listed under "Certificates" in the Resume menu.
+const CERTIFICATES = [
+  { label: "GITCS Internship", href: "/GITCS_Certificate.pdf" },
+  { label: "Volga Internship", href: "/Volga_Certificate.pdf" },
+  { label: "Oracle AI Associate", href: "/Oracle_AI_Associate_Certificate.pdf" },
+  { label: "Oracle GenAI", href: "/Oracle_GenAI_Certificate.pdf" },
+];
+
+// Opens on hover with a mouse; tap, click or Enter toggles it.
+function CertificatesMenu({ delay, onSelect }) {
+  const [hovered, setHovered] = useState(false);
+  const [pinned, setPinned] = useState(false);
+  const open = hovered || pinned;
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: -4 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay, duration: 0.2 }}
+      onPointerEnter={(e) => { if (e.pointerType === "mouse") setHovered(true); }}
+      onPointerLeave={(e) => { if (e.pointerType === "mouse") setHovered(false); }}
+    >
+      <button
+        type="button"
+        onClick={() => setPinned((v) => !v)}
+        className="dock-menu-item group w-full cursor-pointer"
+        aria-expanded={open}
+      >
+        <span className={`dock-lens group-hover:opacity-100 transition-opacity duration-200 ${open ? "opacity-100" : "opacity-0"}`} />
+        <span className={`group-hover:text-[#a78bfa] transition-colors duration-200 ${open ? "text-[#a78bfa]" : "text-white/60"}`}>{CERTIFICATE_ICON}</span>
+        <span>Certificates</span>
+        <svg viewBox="0 0 24 24" fill="none" className={`ml-auto w-3 h-3 text-white/50 transition-transform duration-200 ${open ? "rotate-180" : ""}`} stroke="currentColor" strokeWidth={2.5}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+        </svg>
+      </button>
+
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            className="overflow-hidden"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <div className="dock-submenu">
+              {CERTIFICATES.map(({ label, href }) => (
+                <a
+                  key={label}
+                  role="menuitem"
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={onSelect}
+                  className="dock-submenu-item"
+                >
+                  {label}
+                </a>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.div>
+  );
+}
 
 function ResumeDropdown({ onOpenChange }) {
   const [open, setOpen] = useState(false);
@@ -159,6 +210,9 @@ function ResumeDropdown({ onOpenChange }) {
                 </svg>
               </motion.a>
             ))}
+            {showHidden && (
+              <CertificatesMenu delay={0.04 + items.length * 0.05} onSelect={() => setOpen(false)} />
+            )}
             </motion.div>
           </motion.div>
         )}
